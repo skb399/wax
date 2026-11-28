@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'records',
-    'profiles.apps.ProfilesConfig',
+    'profiles',
+    'checkout',
 ]
 
 
