@@ -7,8 +7,8 @@ from .models import UserProfile
 User = get_user_model()
 
 # This receiver function listens for the User model's post-save signal,
-# sender=settings.AUTH_USER_MODEL tells Django to listen for changes to the
-# User model.
+# sender=User tells Django to listen for post-save signals
+# from the configured User model.
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     """
@@ -16,9 +16,9 @@ def create_user_profile(sender, instance, created, **kwargs):
     """
     # created is true when a new User instance has been created.
     if created:
-                # get_or_create() creates a profile if one doesn't already
-                # exist.
-                # instance represents the actual User object that triggered the
-                # post_save signal. This instance is used to create the
-                # associated UserProfile.
+        # get_or_create() creates a profile if one doesn't already
+        # exist.
+        # instance represents the actual User object that triggered the
+        # post_save signal. This instance is used to create the
+        # associated UserProfile.
         UserProfile.objects.get_or_create(user=instance)

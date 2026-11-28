@@ -25,8 +25,8 @@ class UserProfile(models.Model):
     # in all the details. We do not need the email field as this data is
     # already stored in the user model.
     default_phone_number = models.CharField(max_length=20, blank=True)
-    default_address_line1 = models.CharField(max_length=80, blank=True)
-    default_address_line2 = models.CharField(max_length=80, blank=True)
+    default_street_address1 = models.CharField(max_length=80, blank=True)
+    default_street_address2 = models.CharField(max_length=80, blank=True)
     default_town_or_city = models.CharField(max_length=40, blank=True)
     default_county = models.CharField(max_length=80, blank=True)
     default_postcode = models.CharField(max_length=20, blank=True)
