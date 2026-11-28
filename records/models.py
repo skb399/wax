@@ -12,7 +12,7 @@ class Genre(models.Model):
     def __str__(self):
         return self.friendly_name
 
-# Meta information for the Genre model.
+
 class Record(models.Model):
 
     # Unique identifier for each record, such as a SKU or catalog number

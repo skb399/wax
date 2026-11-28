@@ -2,6 +2,7 @@ from django.test import TestCase
 from records.models import Genre, Record
 # Import IntegrityError to test database constraints.
 from django.db import IntegrityError
+from django.db.models import ProtectedError
 
 #-----------------------------------------------------------------------------
 # GENRE MODEL TESTS
@@ -51,6 +52,7 @@ class GenreModelTest(TestCase):
                 name='deep-house-2',
                 friendly_name='Deep House'
             )
+
 #-----------------------------------------------------------------------------
 # RECORD MODEL TESTS
 #-----------------------------------------------------------------------------
@@ -183,4 +185,52 @@ class RecordModelTest(TestCase):
                 format='12-inch',
                 description='Second test record.',
                 price='16.99'
+            )
+    def test_genre_cannot_be_deleted_if_associated_with_record(self):
+        """Test that a genre cannot be deleted if it is associated with a record."""
+        # Arrange: Create a genre and a record associated with it.
+        genre = Genre.objects.create(
+            name='deep-house',
+            friendly_name='Deep House'
+        )
+        record = Record.objects.create(
+            sku='WAX-0001',
+            title='Atmosphere',
+            slug='kerri-chandler-atmosphere',
+            artist='Kerri Chandler',
+            # Associate the record with the created genre.
+            genre=genre,
+            label='Madhouse Records',
+            format='12-inch',
+            description='Deep house vinyl record.',
+            price='14.99',
+            stock=5
+        )
+
+        # Act & Assert: Attempting to delete the genre should raise a ProtectedError.
+        with self.assertRaises(ProtectedError):
+            genre.delete()
+
+
+    def test_record_stock_cannot_be_negative(self):
+        """Test that a record's stock cannot be negative."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='house',
+            friendly_name='House'
+        )
+
+        # Act & Assert: Attempting to create a record with negative stock should raise an IntegrityError.
+        with self.assertRaises(IntegrityError):
+            Record.objects.create(
+                sku='WAX-0001',
+                title='Negative Stock Record',
+                slug='negative-stock-record',
+                artist='Test Artist',
+                genre=genre,
+                label='Test Label',
+                format='12-inch',
+                description='Record with negative stock.',
+                price='14.99',
+                stock=-5
             )
