@@ -1,0 +1,45 @@
+<!-- Desktop navigation -->
+<div class="row align-items-center d-none d-lg-flex">
+
+    <!-- WAX logo -->
+    <div class="col-3">
+        <a href="{% url 'home' %}" class="text-white text-decoration-none">
+            <h2 class="mb-0">WAX</h2>
+        </a>
+    </div>
+
+    <!-- Navigation links -->
+    <nav class="col-9" aria-label="Desktop navigation">
+        <ul class="list-inline text-end mb-0">
+            <li class="list-inline-item">
+                <a href="#" class="text-white">Records</a>
+            </li>
+            <li class="list-inline-item">
+                <a href="#" class="text-white">Search</a>
+            </li>
+            <li class="list-inline-item">
+                <a href="#" class="text-white">Bag</a>
+            </li>
+            <!-- Authentication links -->
+            <!-- If the user is authenticated, show account and log out links.
+             -->
+            {% if request.user.is_authenticated %}
+                <li class="list-inline-item">
+                    <a href="#" class="text-white">Account</a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="#" class="text-white">Log Out</a>
+                </li>
+            <!-- Otherwise, show log in and register links -->
+            {% else %}
+                <li class="list-inline-item">
+                    <a href="#" class="text-white">Log In</a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="#" class="text-white">Register</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+</div>

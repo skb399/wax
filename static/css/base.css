@@ -1,0 +1,5 @@
+
+/**padding for fixed header to prevent content from being hidden under it**/
+body {
+    padding-top: 80px;
+}

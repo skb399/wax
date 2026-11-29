@@ -1,0 +1,40 @@
+<!-- Collapsible mobile navigation -->
+<nav class="collapse d-lg-none" id="mobile-nav"
+     aria-label="Mobile navigation">
+
+    <ul class="nav flex-column pb-3">
+
+        <li class="nav-item">
+            <a href="#" class="nav-link text-white">Records</a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link text-white">Search</a>
+        </li>
+        <!-- Authentication status -->
+        <!-- If user is authenticated, show logged in status,
+        otherwise show logged out status -->
+        {% if request.user.is_authenticated %}
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white">Account</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white">Log Out</a>
+            </li>
+
+        {% else %}
+
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white">Log In</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white">Register</a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
