@@ -68,6 +68,48 @@ h1, h2, h3, h4, h5, h6 {
     height: auto;
 }
 
+/* Buttons */
+
+.wax-btn {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 0;
+    padding: 12px 30px;
+    transition: background-color 0.2s ease;
+}
+
+.wax-btn:hover,
+.wax-btn:focus-visible {
+    background-color: var(--color-primary-hover);
+    color: var(--color-text);
+}
+
+/* Homepage hero section */
+
+.hero-section {
+    padding: 40px 0 60px;
+}
+
+.hero-logo {
+    width: 350px;
+    max-width: 100%;
+    height: auto;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    margin-top: 20px;
+}
+
+.hero-section p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
 
 /* Media queries */
 
@@ -79,5 +121,17 @@ h1, h2, h3, h4, h5, h6 {
 
     body {
     padding-top: 130px;
+    }
+
+    .hero-section {
+    padding: 20px 0 40px;
+    }
+
+    .hero-logo {
+        width: 250px;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
     }
 }

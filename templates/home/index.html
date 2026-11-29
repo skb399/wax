@@ -2,5 +2,26 @@
 {% load static %}
 
 {% block content %}
-    <h1 class="text-center">Welcome to WAX</h1>
+
+<!-- Hero section -->
+<section class="hero-section text-center">
+
+    <div class="container">
+
+        <img src="{% static 'images/wax-logo.webp' %}"
+             alt="WAX"
+             class="hero-logo">
+
+        <h1>Underground Electronic Music</h1>
+
+        <p>Independent sounds. Exclusively on vinyl.</p>
+
+        <a href="#" class="btn wax-btn">
+            Browse Records
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}
