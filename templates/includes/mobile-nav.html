@@ -5,32 +5,32 @@
     <ul class="nav flex-column pb-3">
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white">Records</a>
+            <a href="#" class="nav-link wax-nav-link">Records</a>
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white">Search</a>
+            <a href="#" class="nav-link wax-nav-link">Search</a>
         </li>
         <!-- Authentication status -->
         <!-- If user is authenticated, show logged in status,
         otherwise show logged out status -->
         {% if request.user.is_authenticated %}
             <li class="nav-item">
-                <a href="#" class="nav-link text-white">Account</a>
+                <a href="#" class="nav-link wax-nav-link">Account</a>
             </li>
 
             <li class="nav-item">
-                <a href="#" class="nav-link text-white">Log Out</a>
+                <a href="#" class="nav-link wax-nav-link">Log Out</a>
             </li>
 
         {% else %}
 
             <li class="nav-item">
-                <a href="#" class="nav-link text-white">Log In</a>
+                <a href="#" class="nav-link wax-nav-link">Log In</a>
             </li>
 
             <li class="nav-item">
-                <a href="#" class="nav-link text-white">Register</a>
+                <a href="#" class="nav-link wax-nav-link">Register</a>
             </li>
 
         {% endif %}

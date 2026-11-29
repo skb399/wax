@@ -1,17 +1,21 @@
+{% load static %}
+
 <!-- Mobile and tablet header -->
 <div class="row align-items-center d-lg-none py-3">
 
     <!-- WAX logo -->
     <div class="col-3">
-        <a href="{% url 'home' %}" class="text-white text-decoration-none">
-            <h2 class="mb-0">WAX</h2>
+        <a href="{% url 'home' %}" class="main-logo-link">
+            <img src="{% static 'images/wax-logo-navbar.webp' %}"
+                alt="WAX homepage"
+                class="main-logo">
         </a>
     </div>
 
     <!-- Authentication status -->
     <!-- If user is authenticated, show logged in status,
      otherwise show logged out status -->
-    <div class="col-5 text-white">
+    <div class="col-5 wax-nav-link">
         {% if request.user.is_authenticated %}
             <small>Logged in</small>
         {% else %}
@@ -21,7 +25,7 @@
 
     <!-- Hamburger menu -->
     <div class="col-2 text-end">
-        <button class="btn text-white"
+        <button class="btn wax-nav-link"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#mobile-nav"
@@ -34,7 +38,7 @@
 
     <!-- Shopping bag -->
     <div class="col-2 text-end">
-        <a href="#" class="text-white" aria-label="Shopping bag">
+        <a href="#" class="wax-nav-link" aria-label="Shopping bag">
             <i class="fa-solid fa-bag-shopping"></i>
         </a>
     </div>

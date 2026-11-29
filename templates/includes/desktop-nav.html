@@ -1,10 +1,14 @@
+{% load static %}
+
 <!-- Desktop navigation -->
 <div class="row align-items-center d-none d-lg-flex">
 
     <!-- WAX logo -->
     <div class="col-3">
-        <a href="{% url 'home' %}" class="text-white text-decoration-none">
-            <h2 class="mb-0">WAX</h2>
+        <a href="{% url 'home' %}" class="main-logo-link">
+            <img src="{% static 'images/wax-logo-navbar.webp' %}"
+                alt="WAX homepage"
+                class="main-logo">
         </a>
     </div>
 
@@ -12,31 +16,31 @@
     <nav class="col-9" aria-label="Desktop navigation">
         <ul class="list-inline text-end mb-0">
             <li class="list-inline-item">
-                <a href="#" class="text-white">Records</a>
+                <a href="#" class="wax-nav-link">Records</a>
             </li>
             <li class="list-inline-item">
-                <a href="#" class="text-white">Search</a>
+                <a href="#" class="wax-nav-link">Search</a>
             </li>
             <li class="list-inline-item">
-                <a href="#" class="text-white">Bag</a>
+                <a href="#" class="wax-nav-link">Bag</a>
             </li>
             <!-- Authentication links -->
             <!-- If the user is authenticated, show account and log out links.
              -->
             {% if request.user.is_authenticated %}
                 <li class="list-inline-item">
-                    <a href="#" class="text-white">Account</a>
+                    <a href="#" class="wax-nav-link">Account</a>
                 </li>
                 <li class="list-inline-item">
-                    <a href="#" class="text-white">Log Out</a>
+                    <a href="#" class="wax-nav-link">Log Out</a>
                 </li>
             <!-- Otherwise, show log in and register links -->
             {% else %}
                 <li class="list-inline-item">
-                    <a href="#" class="text-white">Log In</a>
+                    <a href="#" class="wax-nav-link">Log In</a>
                 </li>
                 <li class="list-inline-item">
-                    <a href="#" class="text-white">Register</a>
+                    <a href="#" class="wax-nav-link">Register</a>
                 </li>
             {% endif %}
         </ul>
