@@ -53,6 +53,8 @@ class Record(models.Model):
         blank=True,
         null=True
     )
+    # Automatically records the date and time the record was added.
+    created_on = models.DateTimeField(auto_now_add=True)
     # Indicates whether the record is active and should be displayed to users.
     is_active = models.BooleanField(default=True)
 
