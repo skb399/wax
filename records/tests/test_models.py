@@ -3,6 +3,8 @@ from records.models import Genre, Record
 # Import IntegrityError to test database constraints.
 from django.db import IntegrityError
 from django.db.models import ProtectedError
+# Import datetime to test the created_on field of records.
+import datetime
 
 #-----------------------------------------------------------------------------
 # GENRE MODEL TESTS
@@ -234,3 +236,65 @@ class RecordModelTest(TestCase):
                 price='14.99',
                 stock=-5
             )
+
+    def test_record_created_on_is_automatically_set(self):
+        """Test that the created_on field is automatically set when a record is created."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Act: Create a record.
+        record = Record.objects.create(
+            sku='WAX-0001',
+            title='Automatic Date Record',
+            slug='automatic-date-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test created_on field.',
+            price='14.99',
+            stock=5
+        )
+
+        # Assert: The created_on field should be automatically set.
+        # Confirms that a timestamp has been assigned.
+        self.assertIsNotNone(record.created_on)
+        # Confirms that the value is a datetime object.
+        self.assertIsInstance(record.created_on, datetime.datetime)
+
+    def test_record_created_on_does_not_change_on_update(self):
+        """Test that the created_on field does not change when a record is updated."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+        # Arrange: Create a record to test the created_on field on update.
+        record = Record.objects.create(
+            sku='WAX-0002',
+            title='Update Test Record',
+            slug='update-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test created_on field on update.',
+            price='14.99',
+            stock=5
+        )
+        # Store the original created_on value for comparison after update.
+        original_created_on = record.created_on
+
+        # Act: Update the record.
+        record.title = 'Updated Title'
+        record.save()
+        # Refresh the record from the database to get the latest values, rather
+        # than relying on the values held in the python object memory.
+        record.refresh_from_db()
+
+        # Assert: The created_on field should be equal to the original value
+        # after the update.
+        self.assertEqual(record.created_on, original_created_on)
