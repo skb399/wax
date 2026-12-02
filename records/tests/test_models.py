@@ -189,7 +189,8 @@ class RecordModelTest(TestCase):
                 price='16.99'
             )
     def test_genre_cannot_be_deleted_if_associated_with_record(self):
-        """Test that a genre cannot be deleted if it is associated with a record."""
+        """Test that a genre cannot be deleted if it is associated with a
+        record."""
         # Arrange: Create a genre and a record associated with it.
         genre = Genre.objects.create(
             name='deep-house',
@@ -209,7 +210,8 @@ class RecordModelTest(TestCase):
             stock=5
         )
 
-        # Act & Assert: Attempting to delete the genre should raise a ProtectedError.
+        # Act & Assert: Attempting to delete the genre should raise a
+        # ProtectedError.
         with self.assertRaises(ProtectedError):
             genre.delete()
 
@@ -222,7 +224,8 @@ class RecordModelTest(TestCase):
             friendly_name='House'
         )
 
-        # Act & Assert: Attempting to create a record with negative stock should raise an IntegrityError.
+        # Act & Assert: Attempting to create a record with negative stock
+        # should raise an IntegrityError.
         with self.assertRaises(IntegrityError):
             Record.objects.create(
                 sku='WAX-0001',
@@ -238,7 +241,8 @@ class RecordModelTest(TestCase):
             )
 
     def test_record_created_on_is_automatically_set(self):
-        """Test that the created_on field is automatically set when a record is created."""
+        """Test that the created_on field is automatically set when a record
+        is created."""
         # Arrange: Create a genre to associate with the record.
         genre = Genre.objects.create(
             name='techno',
@@ -266,7 +270,8 @@ class RecordModelTest(TestCase):
         self.assertIsInstance(record.created_on, datetime.datetime)
 
     def test_record_created_on_does_not_change_on_update(self):
-        """Test that the created_on field does not change when a record is updated."""
+        """Test that the created_on field does not change when a record is
+        updated."""
         # Arrange: Create a genre to associate with the record.
         genre = Genre.objects.create(
             name='techno',
@@ -298,3 +303,119 @@ class RecordModelTest(TestCase):
         # Assert: The created_on field should be equal to the original value
         # after the update.
         self.assertEqual(record.created_on, original_created_on)
+
+    def test_sku_is_generated_automatically(self):
+        """Test that the SKU is generated automatically if not provided."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Act: Create a record without specifying the SKU.
+        record = Record.objects.create(
+            title='Automatic SKU Record',
+            slug='automatic-sku-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test automatic SKU generation.',
+            price='14.99',
+            stock=5
+        )
+
+        # Assert: Check that the SKU contains a value, rejecting both None
+        # and an empty string
+        self.assertTrue(record.sku)
+
+    def test_generated_sku_format(self):
+        """Test that the automatically generated SKU follows the expected format."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Act: Create a record without specifying the SKU.
+        record = Record.objects.create(
+            title='Format Test Record',
+            slug='format-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test SKU format.',
+            price='14.99',
+            stock=5
+        )
+
+        # Assert: The SKU should start with 'WAX-' and be followed by 12
+        # hexadecimal characters.
+        self.assertRegex(record.sku, r'^WAX-[0-9A-F]{12}$')
+
+    def test_generated_skus_are_different(self):
+        """Test that automatically generated SKUs are different."""
+        # Arrange: Create a genre to associate with the records.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Act: Create two records without specifying the SKU.
+        record1 = Record.objects.create(
+            title='Record 1',
+            slug='record-1',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='First record to test SKU uniqueness.',
+            price='14.99',
+            stock=5
+        )
+
+        record2 = Record.objects.create(
+            title='Record 2',
+            slug='record-2',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Second record to test SKU uniqueness.',
+            price='14.99',
+            stock=5
+        )
+
+        # Assert: The SKUs of the two records should be different.
+        self.assertNotEqual(record1.sku, record2.sku)
+
+    def test_sku_is_unchanged_on_update(self):
+        """Test that the SKU remains unchanged when a record is updated."""
+        # Arrange: Create a genre and a record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+        record = Record.objects.create(
+            title='Update Test Record',
+            slug='update-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test SKU immutability.',
+            price='14.99',
+            stock=5
+        )
+        original_sku = record.sku
+
+        # Act: Update the record's price and save.
+        record.price = '19.99'
+        record.save()
+        # Refresh the record instance from the database to get
+        # the latest values, instead of using the cached instance.
+        record.refresh_from_db()
+
+        # Assert: The SKU should remain unchanged.
+        self.assertEqual(record.sku, original_sku)
