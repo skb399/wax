@@ -1,4 +1,11 @@
 from django.db import models
+import uuid
+
+def generate_sku():
+    """Generate a unique SKU for a record."""
+    # The SKU is prefixed with "WAX-" followed by a unique 12-character
+    # hexadecimal string.
+    return f'WAX-{uuid.uuid4().hex[:12].upper()}'
 
 # Create your models here.
 class Genre(models.Model):
@@ -15,8 +22,17 @@ class Genre(models.Model):
 
 class Record(models.Model):
 
-    # Unique identifier for each record, such as a SKU or catalog number
-    sku = models.CharField(max_length=50, unique=True)
+    # Automatically generates a SKU when a record is created.
+    sku = models.CharField(
+        max_length=50,
+        unique=True,
+        # the generate_sku function is passed as the default value, ensuring
+        # each record gets a unique SKU automatically. If the function was
+        # executed here, it would generate a single SKU at the time of model
+        # being defined meaning that every record would have the same SKU.
+        default=generate_sku,
+        editable=False
+    )
     title = models.CharField(max_length=200)
 
     # This allows readable URLs for each record based on its title and artist,
