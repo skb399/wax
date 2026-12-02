@@ -111,6 +111,76 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 25px;
 }
 
+
+/* Latest Arrivals */
+.latest-arrivals-section {
+    padding: 40px 0 60px;
+}
+
+.latest-arrivals-section h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* Reusable record cards */
+
+.record-card {
+    background-color: var(--color-surface);
+    height: 100%;
+}
+
+.record-artwork {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.record-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.record-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--color-heading);
+}
+
+.record-image-placeholder i {
+    font-size: 3rem;
+}
+
+.record-image-placeholder span {
+    font-size: 0.75rem;
+}
+
+.record-info {
+    padding: 12px;
+}
+
+.record-title {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.record-artist {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.record-price {
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
 /* Media queries */
 
 /* Mobile and tablet */

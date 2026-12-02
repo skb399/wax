@@ -24,4 +24,26 @@
 
 </section>
 
+<!-- Latest Arrivals section -->
+<section class="latest-arrivals-section">
+    <div class="container">
+        <h2 class="text-center">Latest Arrivals</h2>
+
+        <div class="row g-4">
+            {% for record in latest_records %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <!-- Include the reusable record card template -->
+                    {% include 'includes/record-card.html' %}
+                </div>
+            <!--If there are no latest records, display a message to the
+            user -->
+            {% empty %}
+                <p class="text-center">
+                    No new arrivals at the moment.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 {% endblock %}
