@@ -68,6 +68,32 @@
     </div>
 </section>
 
+<!-- Browse by Genre section -->
+<section class="browse-genres-section">
+    <div class="container">
+        <h2 class="text-center">Browse by Genre</h2>
+
+        <div class="row g-3">
+            <!-- Loop through genres and display them as cards -->
+            {% for genre in genres %}
+                <div class="col-6 col-lg-3">
+                    <a href="#" class="genre-card">
+                        <i class="fas fa-record-vinyl"
+                           aria-hidden="true"></i>
+                        <h3>{{ genre.friendly_name }}</h3>
+                    </a>
+                </div>
+            <!-- If no genres are available, display the empty state message
+             -->
+            {% empty %}
+                <p class="text-center">
+                    No genres available at the moment.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 {% endblock %}
 
 {% block postloadjs %}
