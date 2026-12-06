@@ -419,3 +419,98 @@ class RecordModelTest(TestCase):
 
         # Assert: The SKU should remain unchanged.
         self.assertEqual(record.sku, original_sku)
+
+    def test_tracklist_is_saved(self):
+        """
+        Test that a multiline tracklist is saved correctly.
+        """
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+        # Define a multiline tracklist for the record. Using \n to separate
+        # tracks to test that breaklines are preserved.
+        tracklist = "Track 1\nTrack 2\nTrack 3"
+
+        # Act: Create a record with the tracklist.
+        record = Record.objects.create(
+            title='Tracklist Test Record',
+            slug='tracklist-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test tracklist saving.',
+            price='14.99',
+            stock=5,
+            tracklist=tracklist
+        )
+
+        # Refresh the record instance from the database to get the latest
+        # values.
+        record.refresh_from_db()
+
+        # Assert: The tracklist should be saved correctly.
+        self.assertEqual(record.tracklist, tracklist)
+
+    def test_tracklist_is_optional(self):
+        """Test that a record can be created without a tracklist."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Act: Create a record without a tracklist.
+        record = Record.objects.create(
+            title='Optional Tracklist Test Record',
+            slug='optional-tracklist-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test optional tracklist.',
+            price='14.99',
+            stock=5
+        )
+
+        # Refresh the record instance from the database to get the latest values.
+        record.refresh_from_db()
+
+        # Assert: The tracklist should be empty.
+        self.assertEqual(record.tracklist, '')
+
+    def test_tracklist_can_be_updated(self):
+        """Test that an existing tracklist can be updated."""
+        # Arrange: Create a genre to associate with the record.
+        genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Create a record with an initial tracklist.
+        record = Record.objects.create(
+            title='Update Tracklist Test Record',
+            slug='update-tracklist-test-record',
+            artist='Test Artist',
+            genre=genre,
+            label='Test Label',
+            format='12-inch',
+            description='Record to test updating tracklist.',
+            price='14.99',
+            stock=5,
+            tracklist="Initial Track 1\nInitial Track 2"
+        )
+
+        # Act: Update the tracklist and save.
+        new_tracklist = "Updated Track 1\nUpdated Track 2\nUpdated Track 3"
+        record.tracklist = new_tracklist
+        # Save the updated record to the database.
+        record.save()
+        # Refresh the record instance from the database to get the latest
+        # values.
+        record.refresh_from_db()
+
+        # Assert: The tracklist should be updated correctly.
+        self.assertEqual(record.tracklist, new_tracklist)
