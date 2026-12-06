@@ -123,11 +123,64 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 30px;
 }
 
+/* Latest Arrivals carousel */
+
+.latest-arrivals-carousel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.carousel-track {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-record {
+    flex: 0 0 calc((100% - 60px) / 4);
+    scroll-snap-align: start;
+}
+
+/* Latest Arrivals Carousel navigation buttons */
+
+.carousel-control {
+    background: transparent;
+    border: none;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    padding: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.carousel-control:hover,
+.carousel-control:focus-visible {
+    color: var(--color-heading);
+}
+
+.carousel-control:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
 /* Reusable record cards */
 
 .record-card {
     background-color: var(--color-surface);
     height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .record-artwork {
@@ -163,6 +216,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .record-info {
     padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .record-title {
@@ -178,6 +234,7 @@ h1, h2, h3, h4, h5, h6 {
 .record-price {
     color: var(--color-primary);
     font-weight: 700;
+    margin-top: auto;
     margin-bottom: 0;
 }
 
@@ -203,5 +260,56 @@ h1, h2, h3, h4, h5, h6 {
 
     .hero-section h1 {
         font-size: 1.8rem;
+    }
+
+    /* Tablet carousel layout */
+    .carousel-record {
+        /* Adjust carousel record width for tablet */
+        flex: 0 0 calc((100% - 40px) / 3);
+    }
+}
+
+/* Mobile carousel layout */
+@media (max-width: 767.98px) {
+    .latest-arrivals-carousel {
+        gap: 5px;
+    }
+
+    .carousel-track {
+        gap: 10px;
+    }
+
+    .carousel-record {
+        flex: 0 0 calc((100% - 10px) / 2);
+    }
+
+    .carousel-control {
+        font-size: 1.2rem;
+        padding: 4px;
+    }
+
+    /* Mobile record card styling */
+    .record-info {
+        padding: 10px;
+    }
+
+    .record-title {
+        font-size: 1.1rem;
+        line-height: 1.2;
+    }
+
+    .record-artist {
+        font-size: 0.85rem;
+    }
+
+    .record-price {
+        font-size: 0.9rem;
+    }
+    }
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+        scroll-behavior: auto;
     }
 }

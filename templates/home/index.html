@@ -29,21 +29,48 @@
     <div class="container">
         <h2 class="text-center">Latest Arrivals</h2>
 
-        <div class="row g-4">
-            {% for record in latest_records %}
-                <div class="col-6 col-md-4 col-lg-2">
-                    <!-- Include the reusable record card template -->
-                    {% include 'includes/record-card.html' %}
+        {% if latest_records %}
+            <div class="latest-arrivals-carousel">
+
+                <button type="button"
+                        class="carousel-control wax-carousel-prev"
+                        aria-label="Previous records"
+                        aria-controls="latest-arrivals-track">
+                    <i class="fas fa-chevron-left"
+                       aria-hidden="true"></i>
+                </button>
+
+                <div class="carousel-track"
+                     id="latest-arrivals-track">
+
+                    {% for record in latest_records %}
+                        <div class="carousel-record">
+                            {% include 'includes/record-card.html' %}
+                        </div>
+                    {% endfor %}
+
                 </div>
-            <!--If there are no latest records, display a message to the
-            user -->
-            {% empty %}
-                <p class="text-center">
-                    No new arrivals at the moment.
-                </p>
-            {% endfor %}
-        </div>
+
+                <button type="button"
+                        class="carousel-control wax-carousel-next"
+                        aria-label="Next records"
+                        aria-controls="latest-arrivals-track">
+                    <i class="fas fa-chevron-right"
+                       aria-hidden="true"></i>
+                </button>
+
+            </div>
+        {% else %}
+            <p class="text-center">
+                No new arrivals at the moment.
+            </p>
+        {% endif %}
     </div>
 </section>
 
+{% endblock %}
+
+{% block postloadjs %}
+    {{ block.super }}
+    <script src="{% static 'js/latest-arrivals.js' %}"></script>
 {% endblock %}
