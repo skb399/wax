@@ -54,6 +54,8 @@ class Record(models.Model):
     format = models.CharField(max_length=50)
     description = models.TextField()
 
+    tracklist = models.TextField(blank=True)
+
     # Decimal values have been used for the price to represent currency values.
     price = models.DecimalField(max_digits=6, decimal_places=2)
 
