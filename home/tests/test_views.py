@@ -4,9 +4,12 @@ from django.urls import reverse
 from django.contrib.auth import get_user_model
 from records.models import Genre, Record
 
+# Retrieve the configured user model for authentication tests.
 User = get_user_model()
 
-
+#-----------------------------------------------------------------------------
+# HOME PAGE VIEWS TESTS
+#-----------------------------------------------------------------------------
 class TestHomeViews(TestCase):
 
     def test_homepage_returns_200(self):
@@ -37,7 +40,9 @@ class TestHomeViews(TestCase):
         # Assert: Check that the browse records CTA is displayed.
         self.assertContains(response, 'Browse Records')
 
-
+#-----------------------------------------------------------------------------
+# NAVIGATION SECTION TESTS
+#-----------------------------------------------------------------------------
 class TestNavigation(TestCase):
 
     def setUp(self):
@@ -73,6 +78,9 @@ class TestNavigation(TestCase):
         self.assertNotContains(response, 'Register')
         self.assertNotContains(response, 'Log In')
 
+#-----------------------------------------------------------------------------
+# LATEST ARRIVALS SECTION TESTS
+#-----------------------------------------------------------------------------
 class TestLatestArrivals(TestCase):
     """Tests for the Latest Arrivals homepage section."""
 
@@ -172,3 +180,66 @@ class TestLatestArrivals(TestCase):
 
         # Assert: Check that the artwork placeholder is displayed.
         self.assertContains(response, 'No artwork available')
+
+#-----------------------------------------------------------------------------
+# BROWSE BY GENRE SECTION TESTS
+#-----------------------------------------------------------------------------
+class TestBrowseByGenre(TestCase):
+    """Tests for the Browse by Genre homepage section."""
+
+    def setUp(self):
+        """Create test genres."""
+        self.techno = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+        self.house = Genre.objects.create(
+            name='house',
+            friendly_name='House'
+        )
+
+    def test_browse_by_genre_includes_genres(self):
+        """Test that the Browse by Genre section includes available genres."""
+
+        # Act: Make a GET request to the homepage URL.
+        response = self.client.get(reverse('home'))
+
+        # Assert: Check that both genres are included in the context.
+        self.assertIn(self.techno, response.context['genres'])
+        self.assertIn(self.house, response.context['genres'])
+
+    def test_browse_by_genre_displays_empty_state(self):
+        """Test that the Browse by Genre section displays an empty state when
+        no genres are available."""
+
+        # Arrange: Delete all genres.
+        Genre.objects.all().delete()
+
+        # Act: Make a GET request to the homepage URL.
+        response = self.client.get(reverse('home'))
+
+        # Assert: Check that the empty state message is displayed.
+        self.assertContains(response, 'No genres available at the moment.')
+
+    def test_browse_by_genre_orders_genres_alphabetically(self):
+        """Test that the Browse by Genre section orders genres
+        alphabetically."""
+
+        # Act: Make a GET request to the homepage URL.
+        response = self.client.get(reverse('home'))
+
+        # Assert: Check that House appears before Techno.
+        genres = response.context['genres']
+        self.assertEqual(genres[0], self.house)
+        self.assertEqual(genres[1], self.techno)
+
+    def test_browse_by_genre_displays_friendly_names(self):
+        """Test that the Browse by Genre section displays the friendly names
+        of genres."""
+
+        # Act: Make a GET request to the homepage URL.
+        response = self.client.get(reverse('home'))
+
+        # Assert: Check that the friendly names of both genres are displayed.
+        self.assertContains(response, self.techno.friendly_name)
+        self.assertContains(response, self.house.friendly_name)
