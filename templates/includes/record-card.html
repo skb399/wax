@@ -1,25 +1,27 @@
 {% load static %}
 
 <!-- Reusable record card -->
-<div class="record-card">
-    <div class="record-artwork">
-        <!-- Display the record image if available, otherwise show a
-         placeholder -->
-        {% if record.image %}
-            <img src="{{ record.image.url }}"
-                 alt="{{ record.artist }} - {{ record.title }}"
-                 class="record-image">
-        {% else %}
-            <div class="record-image-placeholder">
-                <i class="fas fa-record-vinyl" aria-hidden="true"></i>
-                <span>No artwork available</span>
-            </div>
-        {% endif %}
+<a href="{% url 'record_detail' record.slug %}" class="record-card-link">
+    <div class="record-card">
+        <div class="record-artwork">
+            <!-- Display the record image if available, otherwise show a
+            placeholder -->
+            {% if record.image %}
+                <img src="{{ record.image.url }}"
+                    alt="{{ record.artist }} - {{ record.title }}"
+                    class="record-image">
+            {% else %}
+                <div class="record-image-placeholder">
+                    <i class="fas fa-record-vinyl" aria-hidden="true"></i>
+                    <span>No artwork available</span>
+                </div>
+            {% endif %}
+        </div>
+        <!-- Display the record information below the artwork -->
+        <div class="record-info">
+            <h3 class="record-title">{{ record.title }}</h3>
+            <p class="record-artist">{{ record.artist }}</p>
+            <p class="record-price">£{{ record.price }}</p>
+        </div>
     </div>
-    <!-- Display the record information below the artwork -->
-    <div class="record-info">
-        <h3 class="record-title">{{ record.title }}</h3>
-        <p class="record-artist">{{ record.artist }}</p>
-        <p class="record-price">£{{ record.price }}</p>
-    </div>
-</div>
+</a>

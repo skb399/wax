@@ -238,6 +238,19 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
 }
 
+    .record-card-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    /*Removes hyperlink underline */
+    text-decoration: none;
+    }
+
+    .record-card-link:hover .record-title,
+    .record-card-link:focus-visible .record-title {
+        color: var(--color-primary);
+    }
+
 /* Browse by Genre section */
 
 .browse-genres-section {
@@ -315,6 +328,25 @@ h1, h2, h3, h4, h5, h6 {
 
 .catalogue-section h1 {
     text-transform: uppercase;
+}
+
+/* Record detail page */
+
+.record-detail-section {
+    padding: 40px 0 60px;
+}
+
+.record-detail-section h1 {
+    font-size: 2.5rem;
+}
+
+.record-detail-section h2 {
+    font-size: 1.8rem;
+    margin-top: 30px;
+}
+
+.record-detail-section p {
+    line-height: 1.6;
 }
 /*----------------------------------------------------------------------------
  * MEDIA QUERIES
@@ -443,6 +475,7 @@ h1, h2, h3, h4, h5, h6 {
     .record-price {
         font-size: 0.9rem;
     }
+
     /* Mobile Browse by Genre section adjustments */
     .genre-card {
     padding: 20px 10px;
@@ -474,6 +507,18 @@ h1, h2, h3, h4, h5, h6 {
 
     .footer-copyright {
         margin-top: 20px;
+    }
+
+    .record-detail-section {
+    padding: 20px 0 40px;
+    }
+
+    .record-detail-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .record-detail-section h2 {
+        font-size: 1.5rem;
     }
 }
 

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_title %} - {{ record.title }}{% endblock %}
+
+{% block content %}
+<section class="record-detail-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Record artwork -->
+            <div class="col-12 col-md-6">
+                <div class="record-artwork">
+                    <!-- Display record artwork if available, otherwise
+                     show a placeholder -->
+                    {% if record.image %}
+                        <img src="{{ record.image.url }}"
+                            alt="{{ record.artist }} - {{ record.title }}"
+                            class="record-image img-fluid">
+                    <!-- If no artwork is available, display a placeholder -->
+                    {% else %}
+                        <div class="record-image-placeholder">
+                            <i class="fas fa-record-vinyl" aria-hidden="true"></i>
+                            <span>No artwork available</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Record information -->
+            <div class="col-12 col-md-6">
+                <h1>{{ record.title }}</h1>
+                <p>Artist: {{ record.artist }}</p>
+                <p>Genre: {{ record.genre.friendly_name }}</p>
+                <p>Price: £{{ record.price }}</p>
+                <p>Label: {{ record.label }}</p>
+                <p>Format: {{ record.format }}</p>
+                {% if record.description %}
+                        <h2>Description:</h2>
+                        <p>{{ record.description|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+
+        <!-- If the record is in stock, display the stock information -->
+        {% if record.stock > 0 %}
+            <p class="text-success">In stock: {{ record.stock }}</p>
+        <!-- If the record is out of stock, display the out of stock
+          message -->
+        {% else %}
+            <p class="text-danger">Out of stock</p>
+        {% endif %}
+        <!-- Record tracklist -->
+        <!-- If the record has a tracklist, display it -->
+        {% if record.tracklist %}
+            <h2>Tracklist</h2>
+            <p>{{ record.tracklist|linebreaksbr }}</p>
+        {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
