@@ -280,6 +280,33 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--color-primary);
 }
 
+/* About WAX section */
+
+.about-wax-section {
+    background-color: var(--color-surface);
+    padding: 60px 0;
+}
+
+.about-wax-section h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.about-wax-section p {
+    /*Max width for paragraphs to prevent them from becoming too wide and
+    difficult to read.*/
+    max-width: 700px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+}
+
+.about-wax-section .wax-tagline {
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
 /* Media queries */
 
 /* Mobile and tablet */
