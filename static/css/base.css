@@ -338,6 +338,63 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* Global footer */
+
+.main-footer {
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-primary);
+    padding: 40px 0 20px;
+}
+
+.footer-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.main-footer h2 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.main-footer p {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.footer-social-link {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: color 0.2s ease;
+}
+
+.footer-link {
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible,
+.footer-link:hover,
+.footer-link:focus-visible {
+    color: var(--color-heading);
+}
+
+.footer-copyright {
+    border-top: 1px solid var(--color-surface);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.footer-copyright p {
+    margin-bottom: 0;
+}
+
 /* Mobile carousel layout */
 @media (max-width: 767.98px) {
     .latest-arrivals-carousel {
@@ -386,6 +443,25 @@ h1, h2, h3, h4, h5, h6 {
 
     .genre-card h3 {
         font-size: 1.2rem;
+    }
+
+    /* Global footer */
+
+    .main-footer {
+        padding: 30px 0 20px;
+    }
+
+    .footer-logo {
+        width: 80px;
+    }
+
+    .main-footer h2 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    .footer-copyright {
+        margin-top: 20px;
     }
 }
 

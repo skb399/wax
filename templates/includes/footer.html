@@ -1,0 +1,45 @@
+{% load static %}
+
+<!-- Global footer -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <!-- WAX branding -->
+            <div class="col-12 col-md-4">
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'images/wax-logo-navbar.webp' %}"
+                         alt="WAX homepage"
+                         class="footer-logo">
+                </a>
+                <p>Independent sounds. Exclusively on vinyl.</p>
+            </div>
+
+            <!-- Social media -->
+            <div class="col-12 col-md-4">
+                <h2>Follow Us</h2>
+                <a href="#" class="footer-social-link"
+                   aria-label="WAX on Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="footer-social-link"
+                   aria-label="WAX on Facebook">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <!-- Contact information -->
+            <div class="col-12 col-md-4">
+                <h2>Contact</h2>
+                <p>Manchester, UK</p>
+                <a href="#" class="footer-link">Email us</a>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-copyright text-center">
+            <p> WAX 2027. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
