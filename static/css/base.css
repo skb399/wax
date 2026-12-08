@@ -307,7 +307,19 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
 }
 
-/* Media queries */
+/* Record catalogue */
+
+.catalogue-section {
+    padding: 40px 0 60px;
+}
+
+.catalogue-section h1 {
+    text-transform: uppercase;
+}
+/*----------------------------------------------------------------------------
+ * MEDIA QUERIES
+ *--------------------------------------------------------------------------*/
+
 
 /* Mobile and tablet */
 @media (max-width: 991.98px) {

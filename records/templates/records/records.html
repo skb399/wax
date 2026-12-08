@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_title %}- Records{% endblock %}
+
+{% block content %}
+
+<!-- Record catalogue -->
+<section class="catalogue-section">
+    <div class="container">
+
+        <h1 class="text-center mb-4">All Records</h1>
+
+        <div class="row g-4">
+            <!-- Loop through each record and display it as a card. -->
+            {% for record in records %}
+                <div class="col-6 col-md-4 col-lg-3">
+                    {% include 'includes/record-card.html' %}
+                </div>
+            <!-- IF no records are available, display a message. -->
+            {% empty %}
+                <p class="text-center">
+                    No records available at the moment.
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
