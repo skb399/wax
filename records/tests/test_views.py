@@ -117,3 +117,126 @@ class TestRecordCatalogue(TestCase):
 
         # Assert: The response should contain the empty state message.
         self.assertContains(response, "No records available at the moment.")
+
+class TestRecordDetail(TestCase):
+    """Tests for the record detail functionality."""
+
+    def setUp(self):
+        """Set up test data for the record detail tests."""
+
+        self.genre = Genre.objects.create(
+            name="test-genre",
+            friendly_name="Test Genre"
+        )
+
+        self.active_record = Record.objects.create(
+            title="Test Record",
+            slug="test-artist-test-record",
+            artist="Test Artist",
+            genre=self.genre,
+            price=10.00,
+            stock=5,
+            is_active=True
+        )
+
+        self.inactive_record = Record.objects.create(
+            title="Inactive Record",
+            slug="test-artist-inactive-record",
+            artist="Test Artist",
+            genre=self.genre,
+            price=10.00,
+            stock=5,
+            is_active=False
+        )
+
+        self.out_of_stock_record = Record.objects.create(
+            title="Out of Stock Record",
+            slug="test-artist-out-of-stock-record",
+            artist="Test Artist",
+            genre=self.genre,
+            price=10.00,
+            stock=0,
+            is_active=True
+        )
+    def test_record_detail_returns_200(self):
+        """Test that the record detail view returns a 200 status code for
+        an active record."""
+
+        # Arrange: Get the URL for the record detail view.
+        url = reverse('record_detail', args=[self.active_record.slug])
+
+        # Act: Make a GET request to the record detail view.
+        response = self.client.get(url)
+
+        # Assert: The response should have a 200 status code.
+        self.assertEqual(response.status_code, 200)
+
+    def test_record_detail_invalid_slug_returns_404(self):
+        """Test that the record detail view returns a 404 status code for
+        an invalid slug."""
+
+        # Arrange: Get the URL for the record detail view with an invalid slug.
+        url = reverse('record_detail', args=['invalid-slug'])
+
+        # Act: Make a GET request to the record detail view.
+        response = self.client.get(url)
+
+        # Assert: The response should have a 404 status code.
+        self.assertEqual(response.status_code, 404)
+
+    def test_inactive_record_returns_404(self):
+        """Test that the record detail view returns a 404 status code for
+        an inactive record."""
+
+        # Arrange: Get the URL for the record detail view with an inactive record.
+        url = reverse('record_detail', args=[self.inactive_record.slug])
+
+        # Act: Make a GET request to the record detail view.
+        response = self.client.get(url)
+
+        # Assert: The response should have a 404 status code.
+        self.assertEqual(response.status_code, 404)
+
+    def test_record_detail_displays_in_stock(self):
+        """Test that the record detail view displays the correct
+        stock availability and quantity."""
+
+        # Arrange: Get the URL for the record detail view with an active
+        # record.
+        url = reverse('record_detail', args=[self.active_record.slug])
+
+        # Act: Make a GET request to the record detail view.
+        response = self.client.get(url)
+
+        # Assert: The response should display the correct stock quantity.
+        self.assertContains(response, 'In stock: 5')
+
+    def test_record_detail_displays_out_of_stock(self):
+        """Test that the record detail view displays an out-of-stock
+        message when the record is out of stock."""
+
+        # Arrange: Get the URL for the record detail view with an out-of-stock
+        # record.
+        url = reverse('record_detail', args=[self.out_of_stock_record.slug])
+
+        # Act: Make a GET request to the record detail view.
+        response = self.client.get(url)
+
+        # Assert: The response should contain the out-of-stock message.
+        self.assertContains(response, 'Out of stock')
+
+    def test_record_card_links_to_detail_page(self):
+        """Test that the record card links to the correct record detail
+        page."""
+
+        # Arrange: Get the catalogue URL and expected detail URL.
+        url = reverse('records')
+        detail_url = reverse(
+            'record_detail', args=[self.active_record.slug]
+        )
+
+        # Act: Make a GET request to the catalogue view.
+        response = self.client.get(url)
+
+        # Assert: The record card should link to the correct detail page.
+        self.assertContains(response, f'href="{detail_url}"')

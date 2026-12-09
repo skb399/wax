@@ -94,6 +94,7 @@ class TestLatestArrivals(TestCase):
         # Arrange: Create a test record for the Latest Arrivals section.
         self.record = Record.objects.create(
         title='Test Record',
+        slug="test-artist-test-record",
         artist='Test Artist',
         genre=self.genre,
         price='19.99',
