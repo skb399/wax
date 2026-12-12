@@ -377,3 +377,15 @@ class TestRecordSearchAndFilter(TestCase):
         # Assert: No records should be returned.
         records = response.context['records']
         self.assertQuerySetEqual(records, [])
+
+    def test_search_displays_no_results_message(self):
+        """Test that an unsuccessful search displays a no-results message."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for a record that does not exist.
+        response = self.client.get(url, {'q': 'Nonexistent Record'})
+
+        # Assert: The custom no-results message should be displayed.
+        self.assertContains(response, "No matches for your query.")
