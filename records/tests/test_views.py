@@ -389,3 +389,18 @@ class TestRecordSearchAndFilter(TestCase):
 
         # Assert: The custom no-results message should be displayed.
         self.assertContains(response, "No matches for your query.")
+
+    def test_catalogue_provides_genres_alphabetically(self):
+        """Test that the catalogue provides genres in alphabetical order."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Make a GET request to the catalogue view.
+        response = self.client.get(url)
+
+        # Assert: Genres should be ordered by friendly name.
+        genres = response.context['genres']
+        self.assertQuerySetEqual(
+            genres, [self.house, self.techno]
+        )
