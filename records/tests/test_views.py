@@ -240,3 +240,140 @@ class TestRecordDetail(TestCase):
 
         # Assert: The record card should link to the correct detail page.
         self.assertContains(response, f'href="{detail_url}"')
+
+class TestRecordSearchAndFilter(TestCase):
+    """Tests for catalogue search and genre filtering functionality."""
+
+    def setUp(self):
+        """Set up test data for search and filtering tests."""
+        # Create techno genre for testing search and filtering.
+        self.techno = Genre.objects.create(
+            name="techno",
+            friendly_name="Techno"
+        )
+        # Create a house genre for testing search and filtering.
+        self.house = Genre.objects.create(
+            name="house",
+            friendly_name="House"
+        )
+        # Create a techno record for testing search and filtering.
+        self.techno_record = Record.objects.create(
+            title="Underground Sounds",
+            slug="jeff-mills-underground-sounds",
+            artist="Jeff Mills",
+            genre=self.techno,
+            price=15.00,
+            stock=5,
+            is_active=True
+        )
+        # Create a house record for testing search and filtering.
+        self.house_record = Record.objects.create(
+            title="Deep Grooves",
+            slug="larry-heard-deep-grooves",
+            artist="Larry Heard",
+            genre=self.house,
+            price=12.00,
+            stock=5,
+            is_active=True
+        )
+
+    def test_search_by_artist(self):
+        """Test that searching by artist returns matching records."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for Jeff Mills.
+        response = self.client.get(url, {'q': 'Jeff Mills'})
+
+        # Assert: Only the matching record should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [self.techno_record])
+
+    def test_search_by_title(self):
+        """Test that searching by title returns matching records."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for "Deep Grooves".
+        response = self.client.get(url, {'q': 'Deep Grooves'})
+
+        # Assert: Only the matching record should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [self.house_record])
+
+    def test_filter_by_genre(self):
+        """Test that filtering by genre returns matching records."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Filter by techno genre.
+        response = self.client.get(url, {'genre': 'techno'})
+
+        # Assert: Only the matching record should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [self.techno_record])
+
+    def test_search_is_case_insensitive_and_partial(self):
+        """Test that searching supports case-insensitive partial matches."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search using a lowercase artist name that is lowercase and
+        # incomplete artist name.
+        response = self.client.get(url, {'q': 'mills'})
+
+        # Assert: Only the matching record should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [self.techno_record])
+
+    def test_search_strips_whitespace(self):
+        """Test that surrounding whitespace is removed from search queries."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search with artist name surrounded by whitespace at beginning
+        # and end.
+        response = self.client.get(url, {'q': '  Jeff Mills  '})
+
+        # Assert: Only the matching record should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [self.techno_record])
+
+    def test_search_and_genre_filter_combined(self):
+        """Test that search and genre filtering work together."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for a record within a different genre.
+        response = self.client.get(
+            url, {'q': 'Jeff Mills', 'genre': 'house'}
+        )
+
+        # Assert: No records should match both conditions.
+        records = response.context['records']
+        # Assert: The query should return an empty list since no record
+        # matches both the search and genre filter.
+        self.assertQuerySetEqual(records, [])
+
+    def test_search_excludes_inactive_records(self):
+        """Test that inactive records are excluded from search results."""
+
+        # Arrange: Make the techno record inactive.
+        self.techno_record.is_active = False
+        # Save the change to the database.
+        self.techno_record.save()
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for the inactive record's artist.
+        response = self.client.get(url, {'q': 'Jeff Mills'})
+
+        # Assert: No records should be returned.
+        records = response.context['records']
+        self.assertQuerySetEqual(records, [])
