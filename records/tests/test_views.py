@@ -404,3 +404,26 @@ class TestRecordSearchAndFilter(TestCase):
         self.assertQuerySetEqual(
             genres, [self.house, self.techno]
         )
+
+    def test_catalogue_displays_genre_options(self):
+        """Test that the catalogue displays the available genre options."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Make a GET request to the catalogue view.
+        response = self.client.get(url)
+
+        # Assert: The available genres should appear as dropdown options.
+        self.assertContains(
+            response,
+            '<option value="techno">Techno</option>',
+            # using html=True allows django to correctly match the HTML
+            # content without worrying about whitespace or formatting.
+            html=True
+        )
+        self.assertContains(
+            response,
+            '<option value="house">House</option>',
+            html=True
+        )
