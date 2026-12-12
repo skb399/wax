@@ -20,7 +20,16 @@
             <!-- IF no records are available, display a message. -->
             {% empty %}
                 <p class="text-center">
-                    No records available at the moment.
+                    <!-- No records message -->
+                     <!-- iF there is a search term or selected genre,
+                      show no matches message -->
+                    {% if search_term or selected_genre %}
+                        No matches for your query.
+                    <!--Or if there is no search term or selected genre,
+                    show no records message -->
+                    {% else %}
+                        No records available at the moment.
+                    {% endif %}
                 </p>
             {% endfor %}
         </div>
