@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.shortcuts import render
-from .models import Record
+from .models import Genre, Record
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 
@@ -33,11 +33,15 @@ def all_records(request):
         # Filter the records by the associated genre name.
         records = records.filter(genre__name=genre)
 
+    # Retrieve all genres ordered alphabetically by friendly name.
+    genres = Genre.objects.all().order_by('friendly_name')
+
     # Prepare the context dictionary for the template.
     context = {
         'records': records,
         'search_term': query,
         'selected_genre': genre,
+        'genres': genres,
     }
 
     # Render the template with the context dictionary.
