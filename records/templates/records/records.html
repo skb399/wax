@@ -11,6 +11,39 @@
 
         <h1 class="text-center mb-4">All Records</h1>
 
+                <!-- Genre filter form -->
+                <form method="GET" action="{% url 'records' %}" class="mb-4">
+                    <div class="row g-3 align-items-end">
+
+                        <!-- Genre dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label for="genre" class="form-label">Genre</label>
+                            <select name="genre" id="genre" class="form-select">
+                                <!-- " " represents the option for all genres
+                                 -->
+                                <option value="">All Genres</option>
+
+                                <!-- Dynamically populate available genres -->
+                                {% for genre in genres %}
+                                    <option value="{{ genre.name }}">
+                                        <!-- Display the friendly name of the
+                                         genre for customers -->
+                                        {{ genre.friendly_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Submit filter -->
+                        <div class="col-12 col-md-auto">
+                            <button type="submit" class="btn btn-dark">
+                                Filter
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
         <div class="row g-4">
             <!-- Loop through each record and display it as a card. -->
             {% for record in records %}
