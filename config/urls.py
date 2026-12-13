@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),
     path('records/', include('records.urls')),
+    path('bag/', include('bag.urls')),
 ]
 
 # Serve uploaded media files during local development.

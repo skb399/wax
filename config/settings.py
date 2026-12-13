@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'profiles',
     'checkout',
     'home',
+    'bag',
 ]
 
 
