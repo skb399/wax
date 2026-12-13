@@ -25,7 +25,11 @@
 
                                 <!-- Dynamically populate available genres -->
                                 {% for genre in genres %}
-                                    <option value="{{ genre.name }}">
+                                    <!-- Option for each genre -->
+                                    <option value="{{ genre.name }}"
+                                        {% if genre.name == selected_genre %}
+                                        selected
+                                        {% endif %}>
                                         <!-- Display the friendly name of the
                                          genre for customers -->
                                         {{ genre.friendly_name }}
