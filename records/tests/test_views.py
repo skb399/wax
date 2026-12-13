@@ -444,3 +444,17 @@ class TestRecordSearchAndFilter(TestCase):
             '<option value="techno" selected>Techno</option>',
             html=True
         )
+
+    def test_catalogue_displays_search_input(self):
+        """Test that the catalogue displays a search input."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Make a GET request to the catalogue view.
+        response = self.client.get(url)
+
+        # Assert: The search input should have the name attribute "q".
+        # This ensures the search term can be submitted using the
+        # query parameter expected by the catalogue view.
+        self.assertContains(response, 'name="q"')
