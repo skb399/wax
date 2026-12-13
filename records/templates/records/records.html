@@ -22,11 +22,15 @@
                             <!-- The name attribute matches the query parameter
                             expected by the catalogue view. The id associates
                             the input with its label for accessibility. -->
+                            <!-- The value attribute keeps the submitted search
+                            term after the catalogue page reloads. -->
                             <input type="search"
                                 name="q"
                                 id="q"
                                 class="form-control"
+                                value="{{ search_term }}"
                                 placeholder="Search by artist or title">
+
                         </div>
 
                         <!-- Genre dropdown -->
