@@ -427,3 +427,20 @@ class TestRecordSearchAndFilter(TestCase):
             '<option value="house">House</option>',
             html=True
         )
+
+    def test_catalogue_retains_selected_genre(self):
+        """Test that the selected genre is kept in the dropdown after
+        filtering."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Filter the catalogue by techno.
+        response = self.client.get(url, {'genre': 'techno'})
+
+        # Assert: Techno should remain selected in the dropdown.
+        self.assertContains(
+            response,
+            '<option value="techno" selected>Techno</option>',
+            html=True
+        )
