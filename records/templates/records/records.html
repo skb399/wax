@@ -63,6 +63,15 @@
                             <button type="submit" class="btn btn-dark">
                                 Filter
                             </button>
+
+                             <!-- Allow customers to reset active search and
+                              genre filters. -->
+                            {% if search_term or selected_genre %}
+                                <a href="{% url 'records' %}"
+                                class="btn btn-outline-dark">
+                                    Clear filters
+                                </a>
+                            {% endif %}
                         </div>
 
                     </div>
