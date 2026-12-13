@@ -11,19 +11,35 @@
 
         <h1 class="text-center mb-4">All Records</h1>
 
-                <!-- Genre filter form -->
-                <form method="GET" action="{% url 'records' %}" class="mb-4">
+        <!-- Search and genre filter form -->
+        <form method="GET" action="{% url 'records' %}" class="mb-4">
                     <div class="row g-3 align-items-end">
+                        <!-- Search input -->
+                        <div class="col-12 col-md-5">
+                            <label for="q" class="form-label">
+                                Search records
+                            </label>
+                            <!-- The name attribute matches the query parameter
+                            expected by the catalogue view. The id associates
+                            the input with its label for accessibility. -->
+                            <input type="search"
+                                name="q"
+                                id="q"
+                                class="form-control"
+                                placeholder="Search by artist or title">
+                        </div>
 
                         <!-- Genre dropdown -->
                         <div class="col-12 col-md-4">
                             <label for="genre" class="form-label">Genre</label>
                             <select name="genre" id="genre" class="form-select">
-                                <!-- " " represents the option for all genres
+                                <!-- An empty value removes the genre filter.
                                  -->
                                 <option value="">All Genres</option>
 
                                 <!-- Dynamically populate available genres -->
+                                 <!-- Keeps the selected genre after form
+                                  submission. -->
                                 {% for genre in genres %}
                                     <!-- Option for each genre -->
                                     <option value="{{ genre.name }}"
@@ -38,7 +54,7 @@
                             </select>
                         </div>
 
-                        <!-- Submit filter -->
+                        <!-- Submit search and genre filters -->
                         <div class="col-12 col-md-auto">
                             <button type="submit" class="btn btn-dark">
                                 Filter
@@ -46,7 +62,7 @@
                         </div>
 
                     </div>
-                </form>
+        </form>
 
         <div class="row g-4">
             <!-- Loop through each record and display it as a card. -->
