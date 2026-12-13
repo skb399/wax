@@ -458,3 +458,15 @@ class TestRecordSearchAndFilter(TestCase):
         # This ensures the search term can be submitted using the
         # query parameter expected by the catalogue view.
         self.assertContains(response, 'name="q"')
+
+    def test_catalogue_keeps_search_query(self):
+        """Test that the search query is kept after submission."""
+
+        # Arrange: Get the catalogue URL.
+        url = reverse('records')
+
+        # Act: Search for records by Jeff Mills.
+        response = self.client.get(url, {'q': 'Jeff Mills'})
+
+        # Assert: The search input should keep the submitted query.
+        self.assertContains(response, 'value="Jeff Mills"')
