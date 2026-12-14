@@ -52,3 +52,118 @@ class TestAddToBag(TestCase):
         # correctly.
         bag = self.client.session['bag']
         self.assertEqual(bag[str(self.record.id)], 3)
+
+    def test_invalid_quantities_are_rejected(self):
+        """Test that invalid quantities cannot be added to the bag."""
+
+        # Arrange: Get the URL for adding the record to the bag.
+        url = reverse('add_to_bag', args=[self.record.id])
+
+        # Loop through different types of invalid quantities:
+        # zero, negative numbers, text and empty input.
+        for quantity in [0, -1, 'abc', '']:
+
+            # Use subTest to test each invalid quantity separately,
+            # rather than stopping at the first failure.
+            with self.subTest(quantity=quantity):
+
+                # Act: Attempt to add the record using an invalid quantity.
+                response = self.client.post(
+                    url, {'quantity': quantity}
+                )
+
+                # Retrieve the shopping bag from the session.
+                # Return an empty dictionary if the bag does not exist.
+                bag = self.client.session.get('bag', {})
+
+                # Assert: The customer should be redirected rather
+                # than encountering a server error.
+                self.assertEqual(response.status_code, 302)
+
+                # Assert: The record should not have been added.
+                self.assertNotIn(str(self.record.id), bag)
+
+    def test_quantity_bigger_than_available_stock_is_rejected(self):
+        """Test that customers cannot add more than available stock."""
+
+        # Arrange: Generate the URL for adding the test record.
+        # The record created in setUp has five copies in stock.
+        url = reverse('add_to_bag', args=[self.record.id])
+
+        # Act: Try to add six copies when only five are available.
+        self.client.post(url, {'quantity': 6})
+
+        # Get the current shopping bag from the session.
+        bag = self.client.session.get('bag', {})
+
+        # Assert: check that the record is not added because the
+        # requested quantity is more than the available stock.
+        self.assertNotIn(str(self.record.id), bag)
+
+
+    def test_combined_quantity_cannot_be_more_than_available_stock(self):
+        """Test that additional quantities cannot exceed stock."""
+
+        # Arrange: Generate the URL for adding the test record.
+        url = reverse('add_to_bag', args=[self.record.id])
+
+        # Add three copies of the record to the shopping bag.
+        self.client.post(url, {'quantity': 3})
+
+        # Act: Try to add another three copies.
+        # This would result in six copies when only five are available.
+        self.client.post(url, {'quantity': 3})
+
+        # Get the updated shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the original quantity of three remains
+        # unchanged because the additional quantity is more than the available
+        # stock, so it was not added to the bag.
+        self.assertEqual(bag[str(self.record.id)], 3)
+
+    def test_inactive_record_cannot_be_added_to_bag(self):
+        """Test that inactive records cannot be added to the bag."""
+
+        # Arrange: Set the test record as inactive before trying to add it to
+        # the bag.
+        self.record.is_active = False
+        # and save the change to the test database.
+        self.record.save()
+
+        # Generate the URL for adding the now inactive record.
+        url = reverse('add_to_bag', args=[self.record.id])
+
+        # Act: Attempt to add one copy of the inactive record.
+        response = self.client.post(url, {'quantity': 1})
+
+        # Assert: The inactive record should be treated as
+        # unavailable and return a 404 response.
+        self.assertEqual(response.status_code, 404)
+
+        # Get the shopping bag from the session.
+        bag = self.client.session.get('bag', {})
+
+        # Assert: Check that the inactive record has not been added to the bag.
+        self.assertNotIn(str(self.record.id), bag)
+
+    def test_nonexistent_record_cannot_be_added(self):
+        """Test that adding a nonexistent record returns a 404."""
+
+        # Arrange: Generate an Add to Bag URL using a record ID
+        # that does not exist in the test database.
+        url = reverse('add_to_bag', args=[456465456])
+
+        # Act: Attempt to add one copy of the nonexistent record.
+        response = self.client.post(url, {'quantity': 1})
+
+        # Assert: The request should return a 404 response
+        # because the requested record does not exist.
+        self.assertEqual(response.status_code, 404)
+
+        # Get the shopping bag from the session.
+        bag = self.client.session.get('bag', {})
+
+        # Assert: The nonexistent record ID should not be
+        # stored in the shopping bag.
+        self.assertNotIn('456465456', bag)
