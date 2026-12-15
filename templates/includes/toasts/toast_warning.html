@@ -1,0 +1,17 @@
+<div class="toast border-warning" role="alert" aria-live="assertive"
+    aria-atomic="true" data-bs-autohide="false">
+
+    <!-- Toast header -->
+    <div class="toast-header text-warning-emphasis">
+        <i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i>
+        <strong class="me-auto">Warning</strong>
+        <button type="button" class="btn-close"
+            data-bs-dismiss="toast" aria-label="Close">
+        </button>
+    </div>
+
+    <!-- Display the warning message from Django -->
+    <div class="toast-body">
+        {{ message }}
+    </div>
+</div>

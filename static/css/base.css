@@ -1,4 +1,6 @@
-/* Global colour palette */
+/*----------------------------------------------------------------------------
+Global colour palette
+----------------------------------------------------------------------------*/
 
 :root {
     --color-background: #000000;
@@ -12,7 +14,9 @@
 }
 
 
-/* Global styles */
+/*----------------------------------------------------------------------------
+Global styles
+----------------------------------------------------------------------------*/
 
 html {
     height: 100%;
@@ -88,7 +92,41 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--color-text);
 }
 
-/* Homepage hero section */
+/*----------------------------------------------------------------------------
+Message toasts
+----------------------------------------------------------------------------*/
+
+/* -------------------------------- Message toasts */
+
+/* Position the message container below the fixed navigation header. */
+.message-container {
+    top: 120px;
+    right: 20px;
+    z-index: 1090;
+    max-width: 100%;
+}
+
+/* Ensure toast messages have a solid background and readable text. */
+.toast {
+    background-color: #fff;
+    color: #212529;
+}
+
+/* Reduce the spacing from the right edge on smaller screens. */
+@media (max-width: 767px) {
+    .message-container {
+        right: 0 !important;
+    }
+}
+/* Give toast messages a solid background and readable text. */
+.toast {
+    background-color: #fff;
+    color: #212529;
+}
+
+/*----------------------------------------------------------------------------
+Homepage hero section
+----------------------------------------------------------------------------*/
 
 .hero-section {
     padding: 40px 0 60px;
@@ -112,7 +150,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Latest Arrivals */
+/*----------------------------------------------------------------------------
+Latest Arrivals
+----------------------------------------------------------------------------*/
 .latest-arrivals-section {
     padding: 40px 0 60px;
 }
@@ -251,7 +291,9 @@ h1, h2, h3, h4, h5, h6 {
         color: var(--color-primary);
     }
 
-/* Browse by Genre section */
+/*----------------------------------------------------------------------------
+Browse by Genre section
+----------------------------------------------------------------------------*/
 
 .browse-genres-section {
     padding: 40px 0 60px;
@@ -293,7 +335,9 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--color-primary);
 }
 
-/* About WAX section */
+/*----------------------------------------------------------------------------
+About WAX section
+----------------------------------------------------------------------------*/
 
 .about-wax-section {
     background-color: var(--color-surface);
@@ -320,7 +364,9 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
 }
 
-/* Record catalogue */
+/*----------------------------------------------------------------------------
+Record catalogue
+----------------------------------------------------------------------------*/
 
 .catalogue-section {
     padding: 40px 0 60px;
@@ -330,7 +376,9 @@ h1, h2, h3, h4, h5, h6 {
     text-transform: uppercase;
 }
 
-/* Record detail page */
+/*----------------------------------------------------------------------------
+Record detail page
+----------------------------------------------------------------------------*/
 
 .record-detail-section {
     padding: 40px 0 60px;
