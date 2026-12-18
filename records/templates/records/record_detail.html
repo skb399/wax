@@ -41,14 +41,42 @@
                 {% endif %}
             </div>
 
-        <!-- If the record is in stock, display the stock information -->
-        {% if record.stock > 0 %}
+            <!-- If the record is in stock, display the stock information
+            and Add to Bag form -->
+            {% if record.stock > 0 %}
             <p class="text-success">In stock: {{ record.stock }}</p>
-        <!-- If the record is out of stock, display the out of stock
-          message -->
+
+            <!-- Form for adding the selected quantity to the shopping bag -->
+            <form method="POST" action="{% url 'add_to_bag' record.id %}">
+                {% csrf_token %}
+
+                <!-- Allow the customer to select a quantity within
+                    the available stock, it must be at least 1 and no more than
+                    the available stock -->
+                <div class="mb-3">
+                    <label for="quantity" class="form-label">Quantity</label>
+                    <input type="number"
+                        name="quantity"
+                        id="quantity"
+                        class="form-control"
+                        value="1"
+                        min="1"
+                        max="{{ record.stock }}"
+                        required>
+                </div>
+
+                <!-- Submit the selected quantity to the shopping bag -->
+                <button type="submit" class="btn btn-dark">
+                    <i class="fas fa-shopping-bag me-2" aria-hidden="true"></i>
+                    Add to Bag
+                </button>
+            </form>
+
+        <!-- If the record is out of stock, display the out of stock message-->
         {% else %}
             <p class="text-danger">Out of stock</p>
         {% endif %}
+
         <!-- Record tracklist -->
         <!-- If the record has a tracklist, display it -->
         {% if record.tracklist %}
