@@ -1,0 +1,58 @@
+0223243 | 19/12/2026 05:36:34 | TDD GREEN: Handle deleted and inactive records in shopping bag
+b3d2c10 | 19/12/2026 01:44:06 | TDD RED: Add failing tests for deleted and inactive records in shopping bag
+9536617 | 19/12/2026 00:43:56 | TDD GREEN: Implement shopping bag context processor and total calculations
+9d282e6 | 18/12/2026 02:32:38 | TDD RED: Add failing tests for shopping bag context processor
+6cbbeb6 | 18/12/2026 01:52:14 | Implement Add to Bag form on record detail page
+ef75f7e | 15/12/2026 01:51:22 | Implement global Bootstrap message toasts
+2619c08 | 14/12/2026 21:45:43 | TDD GREEN: Implement shopping bag quantity and stock validation
+a152e10 | 14/12/2026 21:22:44 | TDD RED: Add failing tests for shopping bag quantity and stock validation
+bb0bca4 | 13/12/2026 20:10:01 | TDD GREEN: Implement session-based shopping bag adding new records functionality
+8793485 | 13/12/2026 19:55:13 | TDD RED: Add failing tests for adding records to shopping bag
+21e25f6 | 13/12/2026 19:37:08 | Create shopping bag app, page and navigation links
+f1b63d0 | 13/12/2026 19:26:58 | Complete catalogue search and filtering navigation
+1f6d42c | 13/12/2026 19:04:50 | TDD GREEN: Keep search query after submission
+ccc9963 | 13/12/2026 18:59:31 | TDD RED: Add failing test for keeping search query
+f6573f1 | 13/12/2026 17:42:28 | TDD GREEN: Implement catalogue search input
+612bac3 | 13/12/2026 16:55:08 | TDD RED: Add failing test for catalogue search input
+8051d05 | 13/12/2026 16:46:45 | TDD GREEN: Retain selected genre after filtering
+d78bed9 | 13/12/2026 15:51:10 | TDD RED: Add failing test for genre staying in dropdown after filtering
+0cdf279 | 12/12/2026 20:27:57 | TDD GREEN: Implement dynamic genre dropdown in record catalogue
+db17bfd | 12/12/2026 20:15:18 | TDD RED: Add failing test for catalogue genre dropdown options
+5e3f12f | 12/12/2026 19:48:19 | TDD GREEN: Implement alphabetically ordered genres to record catalogue
+aef85bb | 12/12/2026 19:45:10 | TDD RED: Add failing test for alphabetical catalogue genres
+9d31baa | 12/12/2026 19:30:50 | TDD GREEN: Implement custom no-results message
+3537488 | 12/12/2026 18:49:02 | TDD RED: Add failing test for unsuccessful search message
+bd89977 | 12/12/2026 18:45:22 | Add automated tests for catalogue search and genre filtering
+4334a58 | 12/12/2026 18:31:34 | Add search and genre filter functionality
+d382a4f | 09/12/2026 01:10:30 | Add automated tests for record detail functionality
+9aa1c93 | 08/12/2026 22:44:49 | Implement responsive record detail pages and slug-based record navigation
+034b287 | 08/12/2026 02:42:43 | Add automated tests for record catalogue
+da578d9 | 08/12/2026 01:47:41 | Implement record cataloouge and links
+769b088 | 08/12/2026 00:24:47 | Add reusable responsive global footer
+6029ef8 | 08/12/2026 00:00:11 | Add About Wax - Homepage section
+e2b80d5 | 07/12/2026 23:53:45 | Add automated tests for Browse by Genre homepage functionality
+58160b6 | 06/12/2026 15:35:22 | Implement Browse by Genre homepage section
+4cb0c29 | 06/12/2026 14:39:12 | Add automated tests for Latest Arrivals homepage functionality
+0fe4e5c | 06/12/2026 13:46:08 | Implement responsive Latest Arrivals carousel with JavaScript navigation
+68302a0 | 06/12/2026 05:44:14 | Add automated tests for record tracklist functionality
+91ff6b5 | 06/12/2026 02:24:55 | Add optional tracklist field to Record model
+c4388de | 02/12/2026 02:22:57 | Add automated tests for record SKU generation
+dd4f46f | 02/12/2026 01:35:43 | Implement automatic UUID-based SKU generation for records
+81155e7 | 02/12/2026 00:52:56 | Implement latest arrivals and reusable record cards
+f818227 | 01/12/2026 02:09:12 | Configure local media serving for record artwork
+21ded5d | 01/12/2026 01:50:40 | Add automated tests for Record creation timestamp and record update check
+6ab8ff6 | 01/12/2026 01:27:01 | Add creation timestamp to Record model for latest arrivals
+fdf75ee | 29/11/2026 20:32:50 | Add automated tests for homepage and navigation authentication states
+596281a | 29/11/2026 19:16:57 | Implement responsive homepage hero and reusable branded button
+c799029 | 29/11/2026 18:20:26 | Add Global wax styling and colour scheme, fonts and responsive navigation styling
+4a1a575 | 29/11/2026 04:24:31 | Implement responsive navigation and reusable header templates
+2559ab3 | 29/11/2026 02:10:44 | Set up homepage, base template and Bootstrap integration
+c9a50bd | 28/11/2026 21:47:31 | Create and register checkout app
+be50206 | 28/11/2026 21:45:19 | Add UserProfile model and signal tests and rename address fields
+64ea97e | 28/11/2026 20:08:33 | Add more Genre and Record models unique contraint tests
+33c0fc8 | 26/11/2026 23:35:33 | Add Genre and Record models unique contraint tests
+e15b680 | 23/11/2026 21:04:19 | Add automated tests for Genre and Record models
+0450067 | 23/11/2026 20:29:42 | Add UserProfile model and automatic profile creation
+2c0dd33 | 21/11/2026 15:34:22 | Add record catalogue models and Django admin config
+c038a24 | 07/11/2026 16:42:47 | Initial Django project setup
+31df723 | 01/11/2026 16:05:59 | Initial commit

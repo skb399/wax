@@ -207,3 +207,78 @@ class TestBagContents(TestCase):
 
         # Assert: check that the overall total is correct.
         self.assertEqual(context['total'], Decimal('30.00'))
+
+    def test_empty_bag_has_no_delivery_charge(self):
+        """Test that an empty shopping bag has no delivery charge."""
+
+        # Arrange: create an empty shopping bag.
+        self.request.session = {}
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that no delivery charge is applied.
+        self.assertEqual(context['delivery'], Decimal('0.00'))
+
+    def test_delivery_charge_below_threshold(self):
+        """Test that delivery is charged on orders below £50."""
+
+        # Arrange: add one record costing £15 to the shopping bag.
+        self.request.session = {
+            'bag': {str(self.record.id): 1}
+        }
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that the correct delivery charge is applied.
+        self.assertEqual(context['delivery'], Decimal('4.99'))
+
+    def test_free_delivery_at_threshold(self):
+        """Test that delivery is free when the bag total is £50."""
+
+        # Arrange: add two £15 records and one £20 record
+        # to the shopping bag, bringing the total to £50.
+        self.request.session = {
+            'bag': {
+                str(self.record.id): 2,
+                str(self.second_record.id): 1
+            }
+        }
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that no delivery charge is applied.
+        self.assertEqual(context['delivery'], Decimal('0.00'))
+
+    def test_free_delivery_above_threshold(self):
+        """Test that delivery is free on orders above £50."""
+
+        # Arrange: add four copies of a £15 record to the
+        # shopping bag, bringing the total to £60.
+        self.request.session = {
+            'bag': {str(self.record.id): 4}
+        }
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that no delivery charge is applied.
+        self.assertEqual(context['delivery'], Decimal('0.00'))
+
+    def test_grand_total_includes_delivery(self):
+        """Test that the grand total includes the delivery charge."""
+
+        # Arrange: add two copies of a £15 record to the
+        # shopping bag, bringing the total to £30.
+        self.request.session = {
+            'bag': {str(self.record.id): 2}
+        }
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that the grand total includes the £4.99
+        # delivery charge.
+        self.assertEqual(context['grand_total'], Decimal('34.99'))
