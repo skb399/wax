@@ -136,3 +136,7 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Shopping bag and delivery settings
+FREE_DELIVERY_THRESHOLD = 50
+STANDARD_DELIVERY_CHARGE = 4.99

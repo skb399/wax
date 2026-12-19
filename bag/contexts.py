@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+from django.conf import settings
+
 from records.models import Record
 
 
@@ -53,12 +55,25 @@ def bag_contents(request):
             'subtotal': subtotal,
         })
 
+# delivery threshold, no delivery charge is applied.
+    if record_count == 0 or total >= settings.FREE_DELIVERY_THRESHOLD:
+        delivery = Decimal('0.00')
+
+    # Otherwise, apply the standard delivery charge.
+    else:
+        delivery = Decimal(str(settings.STANDARD_DELIVERY_CHARGE))
+
+    # Calculate the grand total by adding the delivery charge
+    # to the overall shopping bag total.
+    grand_total = total + delivery
     # Create a context dictionary containing the shopping bag
     # items, total cost and record count.
     context = {
         'bag_items': bag_items,
         'total': total,
         'record_count': record_count,
+        'delivery': delivery,
+        'grand_total': grand_total,
     }
 
     return context
