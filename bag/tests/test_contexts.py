@@ -128,3 +128,82 @@ class TestBagContents(TestCase):
         # Assert: check that the total quantity and combined cost are correct.
         self.assertEqual(context['record_count'], 5)
         self.assertEqual(context['total'], Decimal('90.00'))
+
+    def test_deleted_record_is_excluded_from_bag(self):
+        """Test that deleted records are excluded from the bag."""
+
+        # Arrange: add a record to the shopping bag session.
+        self.request.session = {
+            'bag': {str(self.record.id): 2}
+        }
+
+        # Delete the record from the database after it has
+        # been added to the shopping bag.
+        self.record.delete()
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that the deleted record is excluded from the bag.
+        self.assertEqual(context['bag_items'], [])
+        # Assert: check that the total quantity is zero.
+        self.assertEqual(context['record_count'], 0)
+        # Assert: check that the total cost is zero.
+        self.assertEqual(context['total'], Decimal('0.00'))
+
+    def test_inactive_record_is_excluded_from_bag(self):
+        """Test that inactive records are excluded from the bag."""
+
+        # Arrange: add a record to the shopping bag session.
+        self.request.session = {
+            'bag': {str(self.record.id): 2}
+        }
+
+        # Set the record as inactive after it has been
+        # added to the shopping bag.
+        self.record.is_active = False
+        # Save the updated record to the database.
+        self.record.save()
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that the inactive record is excluded
+        self.assertEqual(context['bag_items'], [])
+        # Assert: check that the total quantity is zero.
+        self.assertEqual(context['record_count'], 0)
+        # Assert: check that the total cost is zero.
+        self.assertEqual(context['total'], Decimal('0.00'))
+
+    def test_available_records_are_kept_in_bag(self):
+        """Test that available records remain in the bag."""
+
+        # Arrange: add two different records with different IDs and quantities
+        # to the shopping bag.
+        self.request.session = {
+            'bag': {
+                str(self.record.id): 2,
+                str(self.second_record.id): 3
+            }
+        }
+
+        # Delete the second record from the database.
+        self.second_record.delete()
+
+        # Act: get the shopping bag contents.
+        context = bag_contents(self.request)
+
+        # Assert: check that the quantity of the remaining record is correct.
+        self.assertEqual(context['bag_items'][0]['quantity'], 2)
+
+        # Assert: check that the subtotal of the remaining record is correct.
+        self.assertEqual(
+            context['bag_items'][0]['subtotal'], Decimal('30.00')
+        )
+
+        # Assert: check that the total quantity of records in the bag is
+        # correct.
+        self.assertEqual(context['record_count'], 2)
+
+        # Assert: check that the overall total is correct.
+        self.assertEqual(context['total'], Decimal('30.00'))
