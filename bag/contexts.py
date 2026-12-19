@@ -1,0 +1,55 @@
+from decimal import Decimal
+
+from records.models import Record
+
+
+def bag_contents(request):
+    """Calculate and return the shopping bag contents."""
+    # This context processor loops through the shopping bag, gets each record
+    # from the database and calculates the totals.
+
+    # Create an empty list to store the shopping bag items.
+    bag_items = []
+
+    # Set the initial total and record count to zero.
+    # Decimal is used instead of floats as the app is dealing with money,
+    # so accurate calculations are required
+    total = Decimal('0.00')
+    record_count = 0
+
+    # Get the existing shopping bag from the session or
+    # return an empty dictionary if there is no bag.
+    bag = request.session.get('bag', {})
+
+    # Loop through each record and its quantity in the bag.
+    for record_id, quantity in bag.items():
+
+        # Get the corresponding record from the database.
+        record = Record.objects.get(pk=record_id)
+
+        # Calculate the subtotal for the record.
+        subtotal = record.price * quantity
+
+        # Add the subtotal to the overall shopping bag total.
+        total += subtotal
+
+        # Increase the record count by the quantity.
+        record_count += quantity
+
+        # Add the record and its details to the bag items list.
+        bag_items.append({
+            'item_id': record_id,
+            'quantity': quantity,
+            'record': record,
+            'subtotal': subtotal,
+        })
+
+    # Create a context dictionary containing the shopping bag
+    # items, total cost and record count.
+    context = {
+        'bag_items': bag_items,
+        'total': total,
+        'record_count': record_count,
+    }
+
+    return context
