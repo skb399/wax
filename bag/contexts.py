@@ -24,8 +24,17 @@ def bag_contents(request):
     # Loop through each record and its quantity in the bag.
     for record_id, quantity in bag.items():
 
-        # Get the corresponding record from the database.
-        record = Record.objects.get(pk=record_id)
+        # Try to get the corresponding record from the database,
+        # ensuring that the record exists by its primary key and is active.
+        try:
+            record = Record.objects.get(pk=record_id, is_active=True)
+
+        # "except" catches the exception if the record does not exist.
+        # If the record has been deleted or is inactive,
+        # skip it and continue processing the remaining records.
+        except Record.DoesNotExist:
+            # continue skips this record and moves to the next one in the loop.
+            continue
 
         # Calculate the subtotal for the record.
         subtotal = record.price * quantity
