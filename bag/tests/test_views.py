@@ -167,3 +167,63 @@ class TestAddToBag(TestCase):
         # Assert: The nonexistent record ID should not be
         # stored in the shopping bag.
         self.assertNotIn('456465456', bag)
+
+class TestAdjustBag(TestCase):
+    """Test adjusting record quantities in the shopping bag."""
+
+    def setUp(self):
+        """Create a genre, record and shopping bag for testing."""
+
+        # Create a genre for testing.
+        self.genre = Genre.objects.create(
+            name='techno',
+            friendly_name='Techno'
+        )
+
+        # Create a record for testing.
+        self.record = Record.objects.create(
+            title='Underground Sounds',
+            artist='Jeff Mills',
+            slug='jeff-mills-underground-sounds',
+            genre=self.genre,
+            price=15.00,
+            stock=5,
+            is_active=True
+        )
+
+        # Add two copies of the record to the shopping bag.
+        url = reverse('add_to_bag', args=[self.record.id])
+        self.client.post(url, {'quantity': 2})
+
+    def test_increase_record_quantity(self):
+        """Test increasing the quantity of a record in the bag."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Increase the quantity from two to four.
+        self.client.post(url, {'quantity': 4})
+
+        # Get the updated shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the quantity has been replaced
+        # with the requested quantity instead of being added to it like in
+        # the add_to_bag view.
+        self.assertEqual(bag[str(self.record.id)], 4)
+
+    def test_decrease_record_quantity(self):
+        """Test decreasing the quantity of a record in the bag."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Decrease the quantity from two to one.
+        self.client.post(url, {'quantity': 1})
+
+        # Get the updated shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the record quantity has been
+        # reduced to one.
+        self.assertEqual(bag[str(self.record.id)], 1)

@@ -44,6 +44,9 @@
                                     </td>
 
                                     <td class="py-3">
+                                        <!-- floatformat filter used for consistent decimal places in the price, so 2 decimal places are shown.
+                                         This doens't affect the actual value and calculations stored in the database adapted from
+                                         https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#floatformat-->
                                         <p class="my-0">£{{ item.record.price|floatformat:2 }}</p>
                                     </td>
 
