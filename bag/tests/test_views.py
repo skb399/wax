@@ -227,3 +227,52 @@ class TestAdjustBag(TestCase):
         # Assert: Check that the record quantity has been
         # reduced to one.
         self.assertEqual(bag[str(self.record.id)], 1)
+
+    def test_zero_quantity_removes_record(self):
+        """Test that setting the quantity to zero removes the record."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Set the record quantity to zero.
+        self.client.post(url, {'quantity': 0})
+
+        # Get the updated shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the record has been removed
+        # from the shopping bag.
+        self.assertNotIn(str(self.record.id), bag)
+
+    def test_removing_record_does_not_affect_other_records(self):
+        """Test that other records remain when a record is removed."""
+
+        # Arrange: Create a second record for testing.
+        second_record = Record.objects.create(
+            title='Waveform Transmission',
+            artist='Jeff Mills',
+            slug='waveform-transmission',
+            genre=self.genre,
+            price=20.00,
+            stock=5,
+            is_active=True
+        )
+
+        # Add three copies of the second record to the bag.
+        add_url = reverse('add_to_bag', args=[second_record.id])
+        self.client.post(add_url, {'quantity': 3})
+
+        # Get the URL for adjusting the original record.
+        adjust_url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Remove the original record by setting its quantity to zero.
+        self.client.post(adjust_url, {'quantity': 0})
+
+        # Get the updated shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the original record has been removed.
+        self.assertNotIn(str(self.record.id), bag)
+
+        # Assert: Check that the second record remains unchanged.
+        self.assertEqual(bag[str(second_record.id)], 3)
