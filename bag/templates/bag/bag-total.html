@@ -1,0 +1,17 @@
+<!-- Display the shopping bag total before delivery -->
+<h6>Bag Total: £{{ total|floatformat:2 }}</h6>
+
+<!-- Display the delivery charge -->
+<!-- If there is a delivery charge, display it; -->
+{% if delivery %}
+    <h6>Delivery: £{{ delivery|floatformat:2 }}</h6>
+
+<!-- Otherwise, display free delivery -->
+{% else %}
+    <h6>Delivery: Free</h6>
+{% endif %}
+
+<!-- Display the grand total including delivery -->
+<h4 class="mt-4">
+    <strong>Total: £{{ grand_total|floatformat:2 }}</strong>
+</h4>

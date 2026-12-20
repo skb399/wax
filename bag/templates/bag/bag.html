@@ -4,10 +4,146 @@
 {% block extra_title %}- Shopping Bag{% endblock %}
 
 {% block content %}
-    <div class="container py-5">
-        <h1 class="text-center mb-4">Shopping Bag</h1>
+<div class="container py-5">
 
-        <!-- Shopping bag contents will be displayed here. -->
+    <h1 class="text-center mb-4">Shopping Bag</h1>
 
+    <div class="row">
+        <div class="col">
+
+            {% if bag_items %}
+                <!-- Shopping bag summary, Django built-in pluralise filter
+                 used for correct pluralisation -->
+                <p>Your shopping bag contains {{ record_count }} record{{ record_count|pluralize }}.</p>
+
+                <!-- Desktop shopping bag table -->
+                <!-- d-none d-md-block hides the table below the medium breakpoint -->
+                <div class="table-responsive d-none d-md-block">
+                    <table class="table table-dark table-sm table-borderless">
+                        <thead>
+                            <tr>
+                                <th scope="col">Artwork</th>
+                                <th scope="col">Record Info</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col">Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in bag_items %}
+                                <tr>
+                                    <td class="p-3 w-25">
+                                        <!-- Include the record artwork template -->
+                                        {% include "bag/record-image.html" %}
+                                    </td>
+
+                                    <td class="py-3">
+                                        <!-- Include the record info template -->
+                                        {% include "bag/record-info.html" %}
+                                    </td>
+
+                                    <td class="py-3">
+                                        <p class="my-0">£{{ item.record.price|floatformat:2 }}</p>
+                                    </td>
+
+                                    <td class="py-3 w-25">
+                                        <p class="my-0">{{ item.quantity }}</p>
+                                    </td>
+
+                                    <td class="py-3">
+                                        <p class="my-0">£{{ item.subtotal|floatformat:2 }}</p>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            <!-- Shopping bag totals -->
+                            <tr>
+                                <td colspan="5" class="pt-5 text-end">
+                                    {% include "bag/bag-total.html" %}
+                                </td>
+                            </tr>
+                            <!-- Shopping bag navigation and checkout buttons -->
+                            <tr>
+                                <td colspan="5" class="text-end">
+                                    {% include "bag/checkout-buttons.html" %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile shopping bag layout -->
+                <!-- Display the mobile layout below the medium breakpoint -->
+                <div class="d-block d-md-none">
+
+                    <!-- Shopping bag totals -->
+                    <div class="row">
+                        <div class="col text-end">
+                            <!-- Include the bag total template -->
+                            {% include "bag/bag-total.html" %}
+                        </div>
+                    </div>
+
+                    <!-- Shopping bag navigation and checkout buttons -->
+                    <div class="row">
+                        <div class="col text-end mb-4">
+                            <!-- Include the checkout buttons template -->
+                            {% include "bag/checkout-buttons.html" %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Loop through each record in the shopping bag -->
+                    {% for item in bag_items %}
+                        <div class="row">
+
+                            <!-- Record artwork -->
+                            <div class="col-12 col-sm-6 mb-2">
+                                {% include "bag/record-image.html" %}
+                            </div>
+
+                            <!-- Record information -->
+                            <div class="col-12 col-sm-6 mb-2">
+                                {% include "bag/record-info.html" %}
+                            </div>
+
+                            <!-- Record price and subtotal -->
+                            <div class="col-12 col-sm-6 order-sm-last">
+                                <p class="my-0">
+                                    Price: £{{ item.record.price|floatformat:2 }}
+                                </p>
+                                <p>
+                                    Subtotal: £{{ item.subtotal|floatformat:2 }}
+                                </p>
+                            </div>
+
+                            <!-- Record quantity -->
+                            <div class="col-12 col-sm-6">
+                                <p>Quantity: {{ item.quantity }}</p>
+                            </div>
+
+                        </div>
+
+                        <hr>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+
+                <!-- Empty shopping bag message -->
+                <div class="text-center py-5">
+                    <p>Your shopping bag is empty.</p>
+
+                    <a href="{% url 'records' %}" class="btn btn-dark">
+                        Browse Records
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
     </div>
+
+</div>
 {% endblock %}

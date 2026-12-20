@@ -1,0 +1,17 @@
+<!-- Display record artwork if available, otherwise
+     display a placeholder -->
+<div class="record-artwork">
+    <!-- If the record has an image, display it -->
+    {% if item.record.image %}
+        <img src="{{ item.record.image.url }}"
+            alt="{{ item.record.artist }} - {{ item.record.title }}"
+            class="record-image img-fluid">
+
+    <!-- Otherwise, display a placeholder -->
+    {% else %}
+        <div class="record-image-placeholder">
+            <i class="fas fa-record-vinyl" aria-hidden="true"></i>
+            <span>No artwork available</span>
+        </div>
+    {% endif %}
+</div>
