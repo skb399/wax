@@ -85,3 +85,29 @@ def add_to_bag(request, record_id):
 
     # Redirect the customer to the shopping bag page after adding the record.
     return redirect('view_bag')
+
+# require_POST decorator ensures that this view only handles POST requests.
+@require_POST
+# This view handles adjusting the quantity of a record in the shopping bag, and
+# has been adapted from the add_to_bag view logic.
+def adjust_bag(request, record_id):
+    """Adjust the quantity of a record in the shopping bag."""
+
+    # Get the requested quantity from the submitted form.
+    quantity = int(request.POST.get('quantity'))
+
+    # Get the existing shopping bag from the session.
+    bag = request.session.get('bag', {})
+
+    # Convert the record ID to a string for use as a session key.
+    record_id = str(record_id)
+
+    # Replace the existing quantity with the requested quantity, adapted from
+    # the add_to_bag view logic.
+    bag[record_id] = quantity
+
+    # Save the updated shopping bag to the session.
+    request.session['bag'] = bag
+
+    # Redirect the customer back to the shopping bag.
+    return redirect('view_bag')
