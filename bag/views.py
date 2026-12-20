@@ -93,7 +93,7 @@ def add_to_bag(request, record_id):
 def adjust_bag(request, record_id):
     """Adjust the quantity of a record in the shopping bag."""
 
-    # Get the requested quantity from the submitted form.
+    # Get the requested quantity as an integer from the submitted form.
     quantity = int(request.POST.get('quantity'))
 
     # Get the existing shopping bag from the session.
@@ -102,9 +102,17 @@ def adjust_bag(request, record_id):
     # Convert the record ID to a string for use as a session key.
     record_id = str(record_id)
 
-    # Replace the existing quantity with the requested quantity, adapted from
-    # the add_to_bag view logic.
-    bag[record_id] = quantity
+    # If the requested quantity is zero,
+    if quantity == 0:
+        # then remove it from the shopping bag. .pop() is used to remove the
+        # record corresponding to the record_id key if it exists. If the id
+        # does not exist, python returns None, instead of raising an error.
+        bag.pop(record_id, None)
+
+    # Otherwise, replace the existing quantity with
+    # the requested quantity.
+    else:
+        bag[record_id] = quantity
 
     # Save the updated shopping bag to the session.
     request.session['bag'] = bag
