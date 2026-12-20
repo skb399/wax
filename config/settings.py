@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+from decimal import Decimal
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -139,4 +141,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Shopping bag and delivery settings
 FREE_DELIVERY_THRESHOLD = 50
-STANDARD_DELIVERY_CHARGE = 4.99
+STANDARD_DELIVERY_CHARGE = Decimal('4.99')
