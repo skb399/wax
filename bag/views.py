@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from records.models import Record
+from .utils import get_quantity
 
 # Create your views here.
 
@@ -25,7 +26,15 @@ def add_to_bag(request, record_id):
 
     # Get the submitted quantity and try to convert it to an integer.
     try:
-        quantity = int(request.POST.get('quantity'))
+        # Get the submitted quantity using the helper function.
+        quantity = get_quantity(request)
+
+        # If the quantity is invalid or missing, display an error message
+        # and redirect the customer back to the shopping bag.
+        if quantity is None:
+            messages.error(request, 'Please enter a valid quantity.')
+            return redirect('view_bag')
+
     # If the quantity is invalid (ValueError) or missing (TypeError), display
     # an error message
     except (ValueError, TypeError):
@@ -95,7 +104,14 @@ def adjust_bag(request, record_id):
 
     # Try to convert the submitted quantity into an integer.
     try:
-        quantity = int(request.POST.get('quantity'))
+        # Get the submitted quantity using the helper function.
+        quantity = get_quantity(request)
+
+        # If the quantity is invalid or missing, display an error message
+        # and redirect the customer back to the shopping bag.
+        if quantity is None:
+            messages.error(request, 'Please enter a valid quantity.')
+            return redirect('view_bag')
 
     # If the quantity is invalid or missing,
     except (ValueError, TypeError):
