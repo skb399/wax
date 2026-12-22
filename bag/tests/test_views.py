@@ -276,3 +276,86 @@ class TestAdjustBag(TestCase):
 
         # Assert: Check that the second record remains unchanged.
         self.assertEqual(bag[str(second_record.id)], 3)
+
+    def test_invalid_adjusted_quantities_are_rejected(self):
+        """Test that invalid quantities cannot update the bag."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Loop through different types of invalid quantities such as negative
+        # numbers, non-numeric strings, and empty strings.
+        for quantity in [-1, 'abc', '']:
+
+            # Arrange: Set the initial quantity of the record to 2 in the bag.
+            with self.subTest(quantity=quantity):
+
+                # Act: Try to update the record using an invalid quantity.
+                response = self.client.post(
+                    url, {'quantity': quantity}
+                )
+
+                # Get the shopping bag from the session.
+                bag = self.client.session['bag']
+
+                # Assert: Check that the customer is redirected
+                # rather than encountering a server error.
+                self.assertEqual(response.status_code, 302)
+
+                # Check that the original quantity is unchanged.
+                self.assertEqual(bag[str(self.record.id)], 2)
+
+    def test_missing_quantity_is_rejected(self):
+        """Test that a missing quantity cannot update the bag."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Submit the request without a quantity.
+        response = self.client.post(url, {})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the customer is redirected.
+        self.assertEqual(response.status_code, 302)
+
+        # Assert: Check that the original quantity remains unchanged in the
+        # bag.
+        self.assertEqual(bag[str(self.record.id)], 2)
+
+    def test_adjusted_quantity_cannot_exceed_stock(self):
+        """Test that adjusted quantities cannot exceed stock."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Try to update the quantity to six when only
+        # five copies are available.
+        response = self.client.post(url, {'quantity': 6})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the customer is redirected.
+        self.assertEqual(response.status_code, 302)
+
+        # Assert: Check that the original quantity remains unchanged in the
+        # bag.
+        self.assertEqual(bag[str(self.record.id)], 2)
+
+    def test_adjusted_quantity_can_equal_stock(self):
+        """Test that an adjusted quantity can be the same as available
+        stock."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Update the quantity to five, matching available stock.
+        self.client.post(url, {'quantity': 5})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the bag contains the requested quantity.
+        self.assertEqual(bag[str(self.record.id)], 5)
