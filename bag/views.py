@@ -93,8 +93,38 @@ def add_to_bag(request, record_id):
 def adjust_bag(request, record_id):
     """Adjust the quantity of a record in the shopping bag."""
 
-    # Get the requested quantity as an integer from the submitted form.
-    quantity = int(request.POST.get('quantity'))
+    # Try to convert the submitted quantity into an integer.
+    try:
+        quantity = int(request.POST.get('quantity'))
+
+    # If the quantity is invalid or missing,
+    except (ValueError, TypeError):
+        # display an error message
+        messages.error(request, 'Please enter a valid quantity.')
+        # redirect the customer back to the shopping bag page.
+        return redirect('view_bag')
+
+    # Check that the requested quantity is not negative (is less than zero).
+    # If the quantity is negative,
+    if quantity < 0:
+        # display an error message,
+        messages.error(request, 'Quantity cannot be negative.')
+        # and redirect the customer back to the shopping bag page.
+        return redirect('view_bag')
+
+    # Get the corresponding record from the database.
+    record = get_object_or_404(Record, pk=record_id)
+
+    # Check that the requested quantity does not exceed available stock.
+    # If the requested quantity exceeds the available stock,
+    if quantity > record.stock:
+        # display an error message,
+        messages.error(
+            request,
+            'The requested quantity is more than the available stock.'
+        )
+        # and redirect the customer back to the shopping bag page.
+        return redirect('view_bag')
 
     # Get the existing shopping bag from the session.
     bag = request.session.get('bag', {})
