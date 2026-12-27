@@ -119,6 +119,14 @@ def adjust_bag(request, record_id):
 
     # If the requested quantity is zero,
     if quantity == 0:
+
+        # Check that the record is in the shopping bag before removing it.
+        if record_id not in bag:
+            messages.error(
+                request, 'This record is not in your shopping bag.'
+            )
+            return redirect('view_bag')
+
         # then remove it from the shopping bag. .pop() is used to remove the
         # record corresponding to the record_id key if it exists. If the id
         # does not exist, python returns None, instead of raising an error.
