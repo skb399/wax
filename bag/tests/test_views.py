@@ -359,3 +359,101 @@ class TestAdjustBag(TestCase):
 
         # Assert: Check that the bag contains the requested quantity.
         self.assertEqual(bag[str(self.record.id)], 5)
+
+    def test_inactive_record_cannot_be_adjusted(self):
+        """Test that inactive records cannot be adjusted."""
+
+        # Arrange: Set the existing record to inactive.
+        self.record.is_active = False
+        # Save the changes to the record to the database.
+        self.record.save()
+
+        # Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Try to adjust the quantity of the inactive record.
+        response = self.client.post(url, {'quantity': 3})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the response returns a 404.
+        self.assertEqual(response.status_code, 404)
+
+        # Assert: Check that the original quantity remains unchanged.
+        self.assertEqual(bag[str(self.record.id)], 2)
+
+    def test_nonexistent_record_cannot_be_adjusted(self):
+        """Test that nonexistent records cannot be adjusted."""
+
+        # Arrange: Get the URL using a nonexistent record ID.
+        record_id = 456465456
+        url = reverse('adjust_bag', args=[record_id])
+
+        # Act: Try to adjust the nonexistent record.
+        response = self.client.post(url, {'quantity': 3})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the response returns a 404.
+        self.assertEqual(response.status_code, 404)
+
+        # Assert: Check that the record has not been added to the bag.
+        self.assertNotIn(str(record_id), bag)
+
+    def test_record_not_in_bag_cannot_be_adjusted(self):
+        """Test that adjustment cannot add new records to the bag."""
+
+        # Arrange: Create a second record for testing.
+        second_record = Record.objects.create(
+            title='Waveform Transmission',
+            artist='Jeff Mills',
+            slug='waveform-transmission',
+            genre=self.genre,
+            price=20.00,
+            stock=5,
+            is_active=True
+        )
+
+        # Get the URL for adjusting the second record.
+        url = reverse('adjust_bag', args=[second_record.id])
+
+        # Act: Try to adjust a record that is not in the bag.
+        response = self.client.post(url, {'quantity': 3})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the customer is redirected. 302 code indicates a
+        # redirect.
+        self.assertEqual(response.status_code, 302)
+
+        # Assert: Check that the second record has not been added.
+        self.assertNotIn(str(second_record.id), bag)
+
+        # Assert: Check that the original record remains unchanged.
+        self.assertEqual(bag[str(self.record.id)], 2)
+
+    def test_deleted_record_can_be_removed_from_bag(self):
+        """Test that deleted records can be removed from the bag."""
+
+        # Arrange: Store the record ID before deleting the record.
+        record_id = self.record.id
+        # Arrange: Delete the record from the database.
+        self.record.delete()
+
+        # Get the URL for adjusting the deleted record.
+        url = reverse('adjust_bag', args=[record_id])
+
+        # Act: Try to remove the deleted record from the bag.
+        response = self.client.post(url, {'quantity': 0})
+
+        # Get the shopping bag from the session.
+        bag = self.client.session['bag']
+
+        # Assert: Check that the customer is redirected.
+        self.assertEqual(response.status_code, 302)
+
+        # Assert: Check that the deleted record has been removed.
+        self.assertNotIn(str(record_id), bag)
