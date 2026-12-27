@@ -496,3 +496,42 @@ class TestAdjustBag(TestCase):
             response,
             'Record removed from the shopping bag.'
         )
+
+    def test_removing_record_not_in_bag_displays_error(self):
+        """Test that removing a record not in the bag displays an error."""
+
+        # Arrange: Create a record that is not in the shopping bag.
+        second_record = Record.objects.create(
+            title='Waveform Transmission',
+            artist='Jeff Mills',
+            slug='waveform-transmission',
+            genre=self.genre,
+            price=20.00,
+            stock=5,
+            is_active=True
+        )
+
+        # Get the URL for adjusting the quantity of the second record.
+        url = reverse('adjust_bag', args=[second_record.id])
+
+        # Act: Attempt to remove the record and follow the redirect.
+        response = self.client.post(
+            url, {'quantity': 0}, follow=True
+        )
+
+        # Assert: Check that the correct error message is displayed.
+        self.assertContains(
+            response,
+            'This record is not in your shopping bag.'
+        )
+
+        # Check that a misleading success message is not displayed.
+        self.assertNotContains(
+            response,
+            'Record removed from the shopping bag.'
+        )
+
+        # Check that the existing record remains unchanged.
+        self.assertEqual(
+            self.client.session['bag'][str(self.record.id)], 2
+        )
