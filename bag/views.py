@@ -124,6 +124,11 @@ def adjust_bag(request, record_id):
         # does not exist, python returns None, instead of raising an error.
         bag.pop(record_id, None)
 
+        # Display a success message after removing the record.
+        messages.success(
+            request, 'Record removed from the shopping bag.'
+        )
+
     # Otherwise, validate and update the requested quantity.
     else:
         # Get the corresponding active record from the database.
@@ -155,6 +160,12 @@ def adjust_bag(request, record_id):
 
         # Replace the existing quantity with the requested quantity.
         bag[record_id] = quantity
+
+        # Display a success message confirming the updated quantity.
+        messages.success(
+            request,
+            f'{record.title} quantity updated to {quantity}.'
+        )
 
     # Save the updated shopping bag to the session.
     request.session['bag'] = bag
