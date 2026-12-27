@@ -24,22 +24,13 @@ def add_to_bag(request, record_id):
         Record, pk=record_id, is_active=True
     )
 
-    # Get the submitted quantity and try to convert it to an integer.
-    try:
-        # Get the submitted quantity using the helper function.
-        quantity = get_quantity(request)
+    # Get the submitted quantity using the helper function.
+    quantity = get_quantity(request)
 
-        # If the quantity is invalid or missing, display an error message
-        # and redirect the customer back to the shopping bag.
-        if quantity is None:
-            messages.error(request, 'Please enter a valid quantity.')
-            return redirect('view_bag')
-
-    # If the quantity is invalid (ValueError) or missing (TypeError), display
-    # an error message
-    except (ValueError, TypeError):
+    # If the quantity is invalid or missing, display an error message
+    # and redirect the customer back to the shopping bag.
+    if quantity is None:
         messages.error(request, 'Please enter a valid quantity.')
-        # and redirect the customer to the shopping bag.
         return redirect('view_bag')
 
     # Check that the customer is adding at least one copy.
@@ -102,22 +93,14 @@ def add_to_bag(request, record_id):
 def adjust_bag(request, record_id):
     """Adjust the quantity of a record in the shopping bag."""
 
-    # Try to convert the submitted quantity into an integer.
-    try:
-        # Get the submitted quantity using the helper function.
-        quantity = get_quantity(request)
-
-        # If the quantity is invalid or missing, display an error message
-        # and redirect the customer back to the shopping bag.
-        if quantity is None:
-            messages.error(request, 'Please enter a valid quantity.')
-            return redirect('view_bag')
+    # Get the submitted quantity using the helper function.
+    quantity = get_quantity(request)
 
     # If the quantity is invalid or missing,
-    except (ValueError, TypeError):
-        # display an error message
+    if quantity is None:
+        # display an error message,
         messages.error(request, 'Please enter a valid quantity.')
-        # redirect the customer back to the shopping bag page.
+        # and redirect the customer back to the shopping bag page.
         return redirect('view_bag')
 
     # Check that the requested quantity is not negative (is less than zero).
@@ -128,7 +111,7 @@ def adjust_bag(request, record_id):
         # and redirect the customer back to the shopping bag page.
         return redirect('view_bag')
 
-        # Get the existing shopping bag from the session.
+    # Get the existing shopping bag from the session.
     bag = request.session.get('bag', {})
 
     # Convert the record ID to a string for use as a session key.
