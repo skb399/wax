@@ -128,21 +128,7 @@ def adjust_bag(request, record_id):
         # and redirect the customer back to the shopping bag page.
         return redirect('view_bag')
 
-    # Get the corresponding record from the database.
-    record = get_object_or_404(Record, pk=record_id)
-
-    # Check that the requested quantity does not exceed available stock.
-    # If the requested quantity exceeds the available stock,
-    if quantity > record.stock:
-        # display an error message,
-        messages.error(
-            request,
-            'The requested quantity is more than the available stock.'
-        )
-        # and redirect the customer back to the shopping bag page.
-        return redirect('view_bag')
-
-    # Get the existing shopping bag from the session.
+        # Get the existing shopping bag from the session.
     bag = request.session.get('bag', {})
 
     # Convert the record ID to a string for use as a session key.
@@ -155,9 +141,36 @@ def adjust_bag(request, record_id):
         # does not exist, python returns None, instead of raising an error.
         bag.pop(record_id, None)
 
-    # Otherwise, replace the existing quantity with
-    # the requested quantity.
+    # Otherwise, validate and update the requested quantity.
     else:
+        # Get the corresponding active record from the database.
+        # Return a 404 if the record does not exist or is inactive.
+        record = get_object_or_404(
+            Record, pk=record_id, is_active=True
+        )
+
+        # Check that the record already exists in the shopping bag.
+        if record_id not in bag:
+            # If the record is not in the bag, display an error message,
+            messages.error(
+                request, 'This record is not in your shopping bag.'
+            )
+            # and redirect the customer back to the shopping bag page.
+            return redirect('view_bag')
+
+        # Check that the requested quantity does not exceed
+        # available stock.
+        if quantity > record.stock:
+            # If the requested quantity exceeds available stock, display an
+            # error message,
+            messages.error(
+                request,
+                'The requested quantity is more than the available stock.'
+            )
+            # and redirect the customer back to the shopping bag page.
+            return redirect('view_bag')
+
+        # Replace the existing quantity with the requested quantity.
         bag[record_id] = quantity
 
     # Save the updated shopping bag to the session.
