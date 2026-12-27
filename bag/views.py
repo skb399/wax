@@ -117,20 +117,27 @@ def adjust_bag(request, record_id):
     # Convert the record ID to a string for use as a session key.
     record_id = str(record_id)
 
+    # Get the active record when adjusting its quantity.
+    # A database lookup is not required when removing a record.
+    if quantity > 0:
+        record = get_object_or_404(
+            Record, pk=record_id, is_active=True
+        )
+
+    # Check that the record already exists in the shopping bag.
+    if record_id not in bag:
+        # Display an error message if the record is not in the shopping bag.
+        messages.error(
+            request, 'This record is not in your shopping bag.'
+        )
+        # Redirect the customer back to the shopping bag page after displaying
+        # the error message.
+        return redirect('view_bag')
+
     # If the requested quantity is zero,
     if quantity == 0:
-
-        # Check that the record is in the shopping bag before removing it.
-        if record_id not in bag:
-            messages.error(
-                request, 'This record is not in your shopping bag.'
-            )
-            return redirect('view_bag')
-
-        # then remove it from the shopping bag. .pop() is used to remove the
-        # record corresponding to the record_id key if it exists. If the id
-        # does not exist, python returns None, instead of raising an error.
-        bag.pop(record_id, None)
+        # Remove the record from the shopping bag using the pop() method.
+        bag.pop(record_id)
 
         # Display a success message after removing the record.
         messages.success(
@@ -139,26 +146,9 @@ def adjust_bag(request, record_id):
 
     # Otherwise, validate and update the requested quantity.
     else:
-        # Get the corresponding active record from the database.
-        # Return a 404 if the record does not exist or is inactive.
-        record = get_object_or_404(
-            Record, pk=record_id, is_active=True
-        )
-
-        # Check that the record already exists in the shopping bag.
-        if record_id not in bag:
-            # If the record is not in the bag, display an error message,
-            messages.error(
-                request, 'This record is not in your shopping bag.'
-            )
-            # and redirect the customer back to the shopping bag page.
-            return redirect('view_bag')
-
-        # Check that the requested quantity does not exceed
-        # available stock.
+        # If the requested quantity exceeds available stock,
         if quantity > record.stock:
-            # If the requested quantity exceeds available stock, display an
-            # error message,
+            # display an error message,
             messages.error(
                 request,
                 'The requested quantity is more than the available stock.'
