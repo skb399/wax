@@ -457,3 +457,42 @@ class TestAdjustBag(TestCase):
 
         # Assert: Check that the deleted record has been removed.
         self.assertNotIn(str(record_id), bag)
+
+
+    def test_quantity_adjustment_displays_success_message(self):
+        """Test that updating a quantity displays a success message."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Update the quantity and follow the redirect.
+        response = self.client.post(
+            # follow=True ensures that the client follows the redirect after
+            # posting and retrieves the rendered shopping bag page, as django
+            # usually returns 302 redirect after a successful POST. This allows
+            # to test if the message is included in the rendered html page.
+            url, {'quantity': 4}, follow=True
+        )
+
+        # Assert: Check that the success message is displayed.
+        self.assertContains(
+            response,
+            'Underground Sounds quantity updated to 4.'
+        )
+
+    def test_record_removal_displays_success_message(self):
+        """Test that removing a record displays a success message."""
+
+        # Arrange: Get the URL for adjusting the record quantity.
+        url = reverse('adjust_bag', args=[self.record.id])
+
+        # Act: Remove the record and follow the redirect.
+        response = self.client.post(
+            url, {'quantity': 0}, follow=True
+        )
+
+        # Assert: Check that the success message is displayed.
+        self.assertContains(
+            response,
+            'Record removed from the shopping bag.'
+        )
