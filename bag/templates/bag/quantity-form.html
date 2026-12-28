@@ -1,0 +1,65 @@
+<!-- Shopping bag quantity form adapted from the Code Institute
+     "Boutique Ado" project walkthrough, with changes to support Bootstrap 5,
+     stock-based quantity limits and class-based JavaScript selectors. -->
+
+<!-- Form for updating the quantity of a record in the shopping bag -->
+<form class="update-form" method="POST"
+      action="{% url 'adjust_bag' item.item_id %}">
+    <!-- CSRF token for security -->
+    {% csrf_token %}
+
+    <!-- Bootstrap 5 allows buttons to be placed directly inside the
+         input group -->
+    <div class="input-group">
+
+        <!-- Decrease quantity button.
+             The button type prevents the form from being submitted
+             when the customer decreases the quantity. -->
+        <button type="button"
+                class="decrease-qty btn btn-sm btn-outline-light"
+                aria-label="Decrease quantity">
+            <i class="fas fa-minus fa-sm" aria-hidden="true"></i>
+        </button>
+
+        <!-- Display the current quantity of the record.
+             The maximum quantity is capped at the available stock
+             rather than a fixed value of 99.
+
+            Classes are used instead of IDs because the quantity form
+            is rendered in both the desktop and mobile layouts.
+            This prevents duplicate IDs on the page and allows
+            JavaScript to target the input within each input group.
+
+             An aria-label provides an accessible name for the input
+             without requiring a visible label. -->
+        <input class="form-control form-control-sm qty-input text-center"
+               type="number"
+               name="quantity"
+               value="{{ item.quantity }}"
+               min="1"
+               max="{{ item.record.stock }}"
+               aria-label="Quantity"
+               required>
+
+        <!-- Increase quantity button.
+             JavaScript will use the button classes to find and
+             update the quantity input within the same input group. -->
+        <button type="button"
+                class="increase-qty btn btn-sm btn-outline-light"
+                aria-label="Increase quantity">
+            <i class="fas fa-plus fa-sm" aria-hidden="true"></i>
+        </button>
+
+    </div>
+
+    <!-- A standard submit button is used instead of a JavaScript-based update
+     link, allowing quantity updates without JavaScript, reducing unnecessary
+     code.
+
+     Adapted from tutorial:
+     https://reintech.io/blog/building-a-shopping-cart-in-django
+     -->
+    <button type="submit" class="btn btn-sm btn-outline-light mt-2">
+        Update
+    </button>
+</form>

@@ -51,7 +51,7 @@
                                     </td>
 
                                     <td class="py-3 w-25">
-                                        <p class="my-0">{{ item.quantity }}</p>
+                                        {% include "bag/quantity-form.html" %}
                                     </td>
 
                                     <td class="py-3">
@@ -123,7 +123,7 @@
 
                             <!-- Record quantity -->
                             <div class="col-12 col-sm-6">
-                                <p>Quantity: {{ item.quantity }}</p>
+                                {% include "bag/quantity-form.html" %}
                             </div>
 
                         </div>
